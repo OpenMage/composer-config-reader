@@ -16,6 +16,7 @@ use stdClass;
 
 /**
  * Facilitates easy access to an object's properties.
+ * @see \Eloquent\Composer\Configuration\ObjectAccessTest
  */
 class ObjectAccess
 {
@@ -24,17 +25,16 @@ class ObjectAccess
      *
      * @param stdClass $data The internal object.
      */
-    public function __construct(stdClass $data)
-    {
-        $this->data = $data;
-    }
+    public function __construct(
+        private readonly stdClass $data,
+    ) {}
 
     /**
      * Get the internal object.
      *
      * @return stdClass The internal object.
      */
-    public function data()
+    public function data(): \stdClass
     {
         return $this->data;
     }
@@ -46,7 +46,7 @@ class ObjectAccess
      *
      * @return bool True if the property exists.
      */
-    public function exists($property)
+    public function exists($property): bool
     {
         return property_exists($this->data(), $property);
     }
@@ -85,6 +85,4 @@ class ObjectAccess
 
         return $this->data()->$property;
     }
-
-    private $data;
 }

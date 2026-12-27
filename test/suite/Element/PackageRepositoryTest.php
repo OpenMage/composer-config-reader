@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -11,42 +13,42 @@
 
 namespace Eloquent\Composer\Configuration\Element;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class PackageRepositoryTest extends PHPUnit_Framework_TestCase
+final class PackageRepositoryTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repository = new PackageRepository(
-            array('foo' => 'bar'),
-            array('baz' => 'qux'),
-            'doom'
+            ['foo' => 'bar'],
+            ['baz' => 'qux'],
+            'doom',
         );
 
-        $this->assertSame('package', $repository->type());
-        $this->assertSame(array('foo' => 'bar'), $repository->packageData());
-        $this->assertSame(array('baz' => 'qux'), $repository->options());
-        $this->assertSame('doom', $repository->rawData());
+        self::assertSame('package', $repository->type());
+        self::assertSame(['foo' => 'bar'], $repository->packageData());
+        self::assertSame(['baz' => 'qux'], $repository->options());
+        self::assertSame('doom', $repository->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $repository = new PackageRepository(
-            array('foo' => 'bar')
+            ['foo' => 'bar'],
         );
 
-        $this->assertSame(array(), $repository->options());
-        $this->assertNull($repository->rawData());
+        self::assertSame([], $repository->options());
+        self::assertNull($repository->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(
-            new PackageRepository(array('foo' => 'bar'))
+            new PackageRepository(['foo' => 'bar']),
         );
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

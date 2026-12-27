@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -11,45 +13,43 @@
 
 namespace Eloquent\Composer\Configuration;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
-class ObjectAccessTest extends PHPUnit_Framework_TestCase
+final class ObjectAccessTest extends TestCase
 {
-    protected function setUp()
+    protected function setUp(): void
     {
-        parent::setUp();
-
-        $this->data = (object) array();
+        $this->data = (object) [];
         $this->data->foo = 'bar';
         $this->objectAccess = new ObjectAccess($this->data);
     }
 
-    public function testConstructor()
+    public function testConstructor(): void
     {
-        $this->assertSame($this->data, $this->objectAccess->data());
+        self::assertSame($this->data, $this->objectAccess->data());
     }
 
-    public function testExists()
+    public function testExists(): void
     {
-        $this->assertTrue($this->objectAccess->exists('foo'));
-        $this->assertFalse($this->objectAccess->exists('bar'));
+        self::assertTrue($this->objectAccess->exists('foo'));
+        self::assertFalse($this->objectAccess->exists('bar'));
     }
 
-    public function testGet()
+    public function testGet(): void
     {
-        $this->assertSame('bar', $this->objectAccess->get('foo'));
+        self::assertSame('bar', $this->objectAccess->get('foo'));
     }
 
-    public function testGetFailure()
+    public function testGetFailure(): void
     {
-        $this->setExpectedException(__NAMESPACE__ . '\Exception\UndefinedPropertyException');
+        self::expectException(__NAMESPACE__ . '\Exception\UndefinedPropertyException');
         $this->objectAccess->get('bar');
     }
 
-    public function testGetDefault()
+    public function testGetDefault(): void
     {
-        $this->assertSame('bar', $this->objectAccess->getDefault('foo'));
-        $this->assertSame('baz', $this->objectAccess->getDefault('bar', 'baz'));
-        $this->assertNull($this->objectAccess->getDefault('bar'));
+        self::assertSame('bar', $this->objectAccess->getDefault('foo'));
+        self::assertSame('baz', $this->objectAccess->getDefault('bar', 'baz'));
+        self::assertNull($this->objectAccess->getDefault('bar'));
     }
 }

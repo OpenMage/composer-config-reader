@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -21,15 +23,15 @@ final class VcsChangePolicy extends AbstractEnumeration
     /**
      * Ignore working copy changes.
      */
-    const IGNORE = false;
+    public const IGNORE = false;
 
     /**
      * Discard working copy changes.
      */
-    const DISCARD = true;
+    public const DISCARD = true;
 
     /**
      * Stash working copy changes and re-apply.
      */
-    const STASH = 'stash';
+    public const STASH = 'stash';
 }

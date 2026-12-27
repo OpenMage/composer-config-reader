@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -13,6 +15,7 @@ namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents the support information for a package.
+ * @see \Eloquent\Composer\Configuration\Element\SupportInformationTest
  */
 class SupportInformation
 {
@@ -28,22 +31,14 @@ class SupportInformation
      * @param mixed       $rawData The raw data describing the support information.
      */
     public function __construct(
-        $email = null,
-        $issues = null,
-        $forum = null,
-        $wiki = null,
-        $irc = null,
-        $source = null,
-        $rawData = null
-    ) {
-        $this->email = $email;
-        $this->issues = $issues;
-        $this->forum = $forum;
-        $this->wiki = $wiki;
-        $this->irc = $irc;
-        $this->source = $source;
-        $this->rawData = $rawData;
-    }
+        private $email = null,
+        private $issues = null,
+        private $forum = null,
+        private $wiki = null,
+        private $irc = null,
+        private $source = null,
+        private $rawData = null,
+    ) {}
 
     /**
      * Get the support email address.
@@ -114,12 +109,4 @@ class SupportInformation
     {
         return $this->rawData;
     }
-
-    private $email;
-    private $issues;
-    private $forum;
-    private $wiki;
-    private $irc;
-    private $source;
-    private $rawData;
 }

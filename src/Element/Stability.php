@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -15,31 +17,32 @@ use Eloquent\Enumeration\AbstractEnumeration;
 
 /**
  * An enumeration of package stabilities.
+ * @see \Eloquent\Composer\Configuration\Element\StabilityTest
  */
 final class Stability extends AbstractEnumeration
 {
     /**
      * Development stability.
      */
-    const DEV = 'dev';
+    public const DEV = 'dev';
 
     /**
      * Alpha stability.
      */
-    const ALPHA = 'alpha';
+    public const ALPHA = 'alpha';
 
     /**
      * Beta stability.
      */
-    const BETA = 'beta';
+    public const BETA = 'beta';
 
     /**
      * Release candidate stability.
      */
-    const RC = 'rc';
+    public const RC = 'rc';
 
     /**
      * Stable stability.
      */
-    const STABLE = 'stable';
+    public const STABLE = 'stable';
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -11,21 +13,21 @@
 
 namespace Eloquent\Composer\Configuration\Element;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 
-class StabilityTest extends PHPUnit_Framework_TestCase
+final class StabilityTest extends TestCase
 {
-    public function testMembers()
+    public function testMembers(): void
     {
-        $this->assertSame(
-            array(
+        self::assertSame(
+            [
                 'DEV' => Stability::DEV(),
                 'ALPHA' => Stability::ALPHA(),
                 'BETA' => Stability::BETA(),
                 'RC' => Stability::RC(),
                 'STABLE' => Stability::STABLE(),
-            ),
-            Stability::members()
+            ],
+            Stability::members(),
         );
     }
 }

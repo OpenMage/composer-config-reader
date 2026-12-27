@@ -31,6 +31,7 @@ use stdClass;
 
 /**
  * Reads Composer configuration data.
+ * @see \Eloquent\Composer\Configuration\ConfigurationReaderTest
  */
 class ConfigurationReader
 {
@@ -39,11 +40,9 @@ class ConfigurationReader
      *
      * @param ConfigurationValidator|null $validator The validator to use.
      */
-    public function __construct(ConfigurationValidator $validator = null)
+    public function __construct(?ConfigurationValidator $validator = null)
     {
-        if (null === $validator) {
-            $validator = new ConfigurationValidator();
-        }
+        $validator ??= new ConfigurationValidator();
 
         $this->validator = $validator;
     }
@@ -53,7 +52,7 @@ class ConfigurationReader
      *
      * @return ConfigurationValidator The configuration validator.
      */
-    public function validator()
+    public function validator(): \Eloquent\Composer\Configuration\ConfigurationValidator
     {
         return $this->validator;
     }
@@ -66,7 +65,7 @@ class ConfigurationReader
      * @return Configuration                   The parsed configuration.
      * @throws ConfigurationExceptionInterface If there is a problem reading the configuration.
      */
-    public function read($path)
+    public function read($path): \Eloquent\Composer\Configuration\Element\Configuration
     {
         $data = $this->readJson($path);
         $this->validator()->validate($data);
@@ -82,7 +81,7 @@ class ConfigurationReader
      * @return ObjectAccess                    The parsed data.
      * @throws ConfigurationExceptionInterface If there is a problem reading the data.
      */
-    protected function readJson($path)
+    protected function readJson($path): \Eloquent\Composer\Configuration\ObjectAccess
     {
         $jsonData = @file_get_contents($path);
 
@@ -106,10 +105,10 @@ class ConfigurationReader
      *
      * @return Configuration The newly created configuration object.
      */
-    protected function createConfiguration(ObjectAccess $data)
+    protected function createConfiguration(ObjectAccess $data): \Eloquent\Composer\Configuration\Element\Configuration
     {
         $autoloadData = new ObjectAccess(
-            $data->getDefault('autoload', (object) array())
+            $data->getDefault('autoload', (object) []),
         );
 
         return new Configuration(
@@ -143,7 +142,7 @@ class ConfigurationReader
             $data->getDefault('extra'),
             $data->getDefault('bin'),
             $this->createArchiveConfiguration($data->getDefault('archive')),
-            $data->data()
+            $data->data(),
         );
     }
 
@@ -154,7 +153,7 @@ class ConfigurationReader
      *
      * @return DateTime|null The newly created time object.
      */
-    protected function createTime($time)
+    protected function createTime($time): ?\DateTime
     {
         if (null !== $time) {
             $time = new DateTime($time);
@@ -170,12 +169,12 @@ class ConfigurationReader
      *
      * @return array<integer,Author>|null The newly created author list.
      */
-    protected function createAuthors(array $authors = null)
+    protected function createAuthors(?array $authors = null): ?array
     {
         if (null !== $authors) {
             foreach ($authors as $index => $author) {
                 $authors[$index] = $this->createAuthor(
-                    new ObjectAccess($author)
+                    new ObjectAccess($author),
                 );
             }
         }
@@ -190,14 +189,14 @@ class ConfigurationReader
      *
      * @return Author The newly created author.
      */
-    protected function createAuthor(ObjectAccess $author)
+    protected function createAuthor(ObjectAccess $author): \Eloquent\Composer\Configuration\Element\Author
     {
         return new Author(
             $author->get('name'),
             $author->getDefault('email'),
             $author->getDefault('homepage'),
             $author->getDefault('role'),
-            $author->data()
+            $author->data(),
         );
     }
 
@@ -208,9 +207,9 @@ class ConfigurationReader
      *
      * @return SupportInformation|null The newly created support information object.
      */
-    protected function createSupport(stdClass $support = null)
+    protected function createSupport(?stdClass $support = null): ?\Eloquent\Composer\Configuration\Element\SupportInformation
     {
-        if (null !== $support) {
+        if ($support instanceof \stdClass) {
             $supportData = new ObjectAccess($support);
             $support = new SupportInformation(
                 $supportData->getDefault('email'),
@@ -219,7 +218,7 @@ class ConfigurationReader
                 $supportData->getDefault('wiki'),
                 $supportData->getDefault('irc'),
                 $supportData->getDefault('source'),
-                $supportData->data()
+                $supportData->data(),
             );
         }
 
@@ -235,9 +234,9 @@ class ConfigurationReader
      *
      * @return array<string,array<integer,string>>|null The newly created PSR autoload information.
      */
-    protected function createAutoloadPsr(stdClass $autoloadPsr = null)
+    protected function createAutoloadPsr(?stdClass $autoloadPsr = null): ?array
     {
-        if (null !== $autoloadPsr) {
+        if ($autoloadPsr instanceof \stdClass) {
             $autoloadPsr = $this->objectToArray($autoloadPsr);
             foreach ($autoloadPsr as $namespace => $paths) {
                 $autoloadPsr[$namespace] = $this->arrayize($paths);
@@ -270,12 +269,12 @@ class ConfigurationReader
      *
      * @return array<integer,RepositoryInterface>|null The newly created repository list.
      */
-    protected function createRepositories(array $repositories = null)
+    protected function createRepositories(?array $repositories = null): ?array
     {
         if (null !== $repositories) {
             foreach ($repositories as $index => $repository) {
                 $repositories[$index] = $this->createRepository(
-                    new ObjectAccess($repository)
+                    new ObjectAccess($repository),
                 );
             }
         }
@@ -290,33 +289,31 @@ class ConfigurationReader
      *
      * @return RepositoryInterface The newly created repository.
      */
-    protected function createRepository(ObjectAccess $repository)
+    protected function createRepository(ObjectAccess $repository): \Eloquent\Composer\Configuration\Element\PackagistRepository|\Eloquent\Composer\Configuration\Element\PackageRepository|\Eloquent\Composer\Configuration\Element\Repository
     {
         if ($repository->exists('packagist')) {
             return new PackagistRepository(
                 $repository->get('packagist'),
-                $repository->data()
+                $repository->data(),
             );
         }
 
         $type = $repository->get('type');
 
         if ('package' === $type) {
-            $repository = new PackageRepository(
+            return new PackageRepository(
                 $this->objectToArray($repository->get('package')),
                 $this->objectToArray($repository->getDefault('options')),
-                $repository->data()
-            );
-        } else {
-            $repository = new Repository(
-                $type,
-                $repository->getDefault('url'),
-                $this->objectToArray($repository->getDefault('options')),
-                $repository->data()
+                $repository->data(),
             );
         }
 
-        return $repository;
+        return new Repository(
+            $type,
+            $repository->getDefault('url'),
+            $this->objectToArray($repository->getDefault('options')),
+            $repository->data(),
+        );
     }
 
     /**
@@ -326,9 +323,9 @@ class ConfigurationReader
      *
      * @return ProjectConfiguration The newly created project configuration object.
      */
-    protected function createProjectConfiguration(stdClass $config = null)
+    protected function createProjectConfiguration(?stdClass $config = null): \Eloquent\Composer\Configuration\Element\ProjectConfiguration
     {
-        if (null === $config) {
+        if (!$config instanceof \stdClass) {
             return new ProjectConfiguration(
                 null,
                 null,
@@ -337,22 +334,20 @@ class ConfigurationReader
                 null,
                 null,
                 null,
-                $this->defaultCacheDir()
+                $this->defaultCacheDir(),
             );
         }
 
         $configData = new ObjectAccess($config);
 
         $cacheDir = $configData->getDefault('cache-dir');
-        if (null === $cacheDir) {
-            $cacheDir = $this->defaultCacheDir();
-        }
+        $cacheDir ??= $this->defaultCacheDir();
 
         return new ProjectConfiguration(
             $configData->getDefault('process-timeout'),
             $configData->getDefault('use-include-path'),
             $this->createInstallationMethod(
-                $configData->getDefault('preferred-install')
+                $configData->getDefault('preferred-install'),
             ),
             $configData->getDefault('github-protocols'),
             $this->objectToArray($configData->getDefault('github-oauth')),
@@ -370,9 +365,9 @@ class ConfigurationReader
             $configData->getDefault('github-domains'),
             $configData->getDefault('notify-on-install'),
             $this->createVcsChangePolicy(
-                $configData->getDefault('discard-changes')
+                $configData->getDefault('discard-changes'),
             ),
-            $configData->data()
+            $configData->data(),
         );
     }
 
@@ -436,7 +431,7 @@ class ConfigurationReader
         }
 
         if (is_object($method)) {
-            $methods = array();
+            $methods = [];
 
             foreach ($method as $project => $projectMethod) {
                 $methods[$project] =
@@ -472,9 +467,9 @@ class ConfigurationReader
      *
      * @return ScriptConfiguration|null The newly created script configuration object.
      */
-    protected function createScripts(stdClass $scripts = null)
+    protected function createScripts(?stdClass $scripts = null): ?\Eloquent\Composer\Configuration\Element\ScriptConfiguration
     {
-        if (null !== $scripts) {
+        if ($scripts instanceof \stdClass) {
             $scriptsData = new ObjectAccess($scripts);
             $scripts = new ScriptConfiguration(
                 $this->arrayize($scriptsData->getDefault('pre-install-cmd')),
@@ -493,7 +488,7 @@ class ConfigurationReader
                 $this->arrayize($scriptsData->getDefault('post-autoload-dump')),
                 $this->arrayize($scriptsData->getDefault('post-root-package-install')),
                 $this->arrayize($scriptsData->getDefault('post-create-project-cmd')),
-                $scriptsData->data()
+                $scriptsData->data(),
             );
         }
 
@@ -507,13 +502,13 @@ class ConfigurationReader
      *
      * @return ArchiveConfiguration|null The newly created archive configuration object.
      */
-    protected function createArchiveConfiguration(stdClass $archive = null)
+    protected function createArchiveConfiguration(?stdClass $archive = null): ?\Eloquent\Composer\Configuration\Element\ArchiveConfiguration
     {
-        if (null !== $archive) {
+        if ($archive instanceof \stdClass) {
             $archiveData = new ObjectAccess($archive);
             $archive = new ArchiveConfiguration(
                 $archiveData->getDefault('exclude'),
-                $archiveData->data()
+                $archiveData->data(),
             );
         }
 
@@ -527,9 +522,9 @@ class ConfigurationReader
      *
      * @return array<string,mixed> The converted associative array.
      */
-    protected function objectToArray(stdClass $data = null)
+    protected function objectToArray(?stdClass $data = null): ?array
     {
-        if (null !== $data) {
+        if ($data instanceof \stdClass) {
             $data = (array) $data;
             foreach ($data as $key => $value) {
                 if ($value instanceof stdClass) {
@@ -549,14 +544,14 @@ class ConfigurationReader
      *
      * @return array The normalized value.
      */
-    protected function arrayize($data)
+    protected function arrayize($data): ?array
     {
         if (null !== $data && !is_array($data)) {
-            $data = array($data);
+            $data = [$data];
         }
 
         return $data;
     }
 
-    private $validator;
+    private readonly ?\Eloquent\Composer\Configuration\ConfigurationValidator $validator;
 }

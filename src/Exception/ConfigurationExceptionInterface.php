@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -15,6 +17,4 @@ namespace Eloquent\Composer\Configuration\Exception;
  * An interface for marking exceptions that are related to Composer
  * configuration.
  */
-interface ConfigurationExceptionInterface
-{
-}
+interface ConfigurationExceptionInterface {}

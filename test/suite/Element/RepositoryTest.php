@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -11,42 +13,42 @@
 
 namespace Eloquent\Composer\Configuration\Element;
 
-use PHPUnit_Framework_TestCase;
+use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class RepositoryTest extends PHPUnit_Framework_TestCase
+final class RepositoryTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repository = new Repository(
             'foo',
             'bar',
-            array('baz' => 'qux'),
-            'doom'
+            ['baz' => 'qux'],
+            'doom',
         );
 
-        $this->assertSame('foo', $repository->type());
-        $this->assertSame('bar', $repository->uri());
-        $this->assertSame(array('baz' => 'qux'), $repository->options());
-        $this->assertSame('doom', $repository->rawData());
+        self::assertSame('foo', $repository->type());
+        self::assertSame('bar', $repository->uri());
+        self::assertSame(['baz' => 'qux'], $repository->options());
+        self::assertSame('doom', $repository->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $repository = new Repository(
-            'foo'
+            'foo',
         );
 
-        $this->assertNull($repository->uri());
-        $this->assertSame(array(), $repository->options());
-        $this->assertNull($repository->rawData());
+        self::assertNull($repository->uri());
+        self::assertSame([], $repository->options());
+        self::assertNull($repository->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new Repository('foo'));
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

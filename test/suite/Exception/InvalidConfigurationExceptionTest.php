@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -14,20 +16,20 @@ namespace Eloquent\Composer\Configuration\Exception;
 use Exception;
 use PHPUnit_Framework_TestCase;
 
-class InvalidConfigurationExceptionTest extends PHPUnit_Framework_TestCase
+final class InvalidConfigurationExceptionTest extends \PHPUnit\Framework\TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
-        $errors = array(
-            array(
+        $errors = [
+            [
                 'property' => 'foo',
                 'message' => 'bar',
-            ),
-            array(
+            ],
+            [
                 'property' => 'baz',
                 'message' => 'qux',
-            ),
-        );
+            ],
+        ];
         $previous = new Exception();
         $exception = new InvalidConfigurationException($errors, $previous);
         $expectedMessage = <<<'EOD'
@@ -36,9 +38,9 @@ The supplied Composer configuration is invalid:
   - [baz] qux
 EOD;
 
-        $this->assertSame($errors, $exception->errors());
-        $this->assertSame($expectedMessage, $exception->getMessage());
-        $this->assertSame(0, $exception->getCode());
-        $this->assertSame($previous, $exception->getPrevious());
+        self::assertSame($errors, $exception->errors());
+        self::assertSame($expectedMessage, $exception->getMessage());
+        self::assertSame(0, $exception->getCode());
+        self::assertSame($previous, $exception->getPrevious());
     }
 }

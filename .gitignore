@@ -1,3 +1,8 @@
-/coverage/
-/test/bin/php-cs-fixer
-/vendor/
+/.cache
+/.ddev/config.yaml
+/.idea
+/.makefiles/
+/artifacts/
+/build/
+/vendor
+composer.lock

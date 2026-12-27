@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -13,6 +15,7 @@ namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents an author.
+ * @see \Eloquent\Composer\Configuration\Element\AuthorTest
  */
 class Author
 {
@@ -26,18 +29,12 @@ class Author
      * @param mixed       $rawData  The raw data describing the author.
      */
     public function __construct(
-        $name,
-        $email = null,
-        $homepage = null,
-        $role = null,
-        $rawData = null
-    ) {
-        $this->name = $name;
-        $this->email = $email;
-        $this->homepage = $homepage;
-        $this->role = $role;
-        $this->rawData = $rawData;
-    }
+        private $name,
+        private $email = null,
+        private $homepage = null,
+        private $role = null,
+        private $rawData = null,
+    ) {}
 
     /**
      * Get the author's name.
@@ -88,10 +85,4 @@ class Author
     {
         return $this->rawData;
     }
-
-    private $name;
-    private $email;
-    private $homepage;
-    private $role;
-    private $rawData;
 }

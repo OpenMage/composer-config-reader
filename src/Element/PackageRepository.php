@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -13,6 +15,7 @@ namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents a package repository.
+ * @see \Eloquent\Composer\Configuration\Element\PackageRepositoryTest
  */
 class PackageRepository extends AbstractRepository
 {
@@ -24,17 +27,15 @@ class PackageRepository extends AbstractRepository
      * @param mixed                    $rawData     The raw data describing the repository.
      */
     public function __construct(
-        array $packageData,
-        array $options = null,
+        private readonly array $packageData,
+        ?array $options = null,
         $rawData = null
     ) {
         parent::__construct(
             'package',
             $options,
-            $rawData
+            $rawData,
         );
-
-        $this->packageData = $packageData;
     }
 
     /**
@@ -42,10 +43,8 @@ class PackageRepository extends AbstractRepository
      *
      * @return array The raw package data.
      */
-    public function packageData()
+    public function packageData(): array
     {
         return $this->packageData;
     }
-
-    private $packageData;
 }

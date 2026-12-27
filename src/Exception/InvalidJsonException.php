@@ -15,6 +15,7 @@ use Exception;
 
 /**
  * The configuration contains invalid JSON data.
+ * @see \Eloquent\Composer\Configuration\Exception\InvalidJsonExceptionTest
  */
 final class InvalidJsonException extends Exception implements
     ConfigurationExceptionInterface
@@ -27,13 +28,11 @@ final class InvalidJsonException extends Exception implements
      * @param Exception|null $previous      The cause, if available.
      */
     public function __construct(
-        $path,
-        $jsonErrorCode,
-        Exception $previous = null
+        private $path,
+        private $jsonErrorCode,
+        ?Exception $previous = null
     ) {
-        $this->path = $path;
-        $this->jsonErrorCode = $jsonErrorCode;
-        switch ($jsonErrorCode) {
+        switch ($this->jsonErrorCode) {
             case JSON_ERROR_DEPTH:
                 $this->jsonErrorMessage =
                     'The maximum stack depth has been exceeded.';
@@ -59,11 +58,11 @@ final class InvalidJsonException extends Exception implements
         parent::__construct(
             sprintf(
                 "Invalid JSON in Composer configuration at '%s': %s",
-                $this->path(),
-                $this->jsonErrorMessage()
+                $this->path,
+                $this->jsonErrorMessage,
             ),
             0,
-            $previous
+            $previous,
         );
     }
 
@@ -92,12 +91,9 @@ final class InvalidJsonException extends Exception implements
      *
      * @return string The internal error message.
      */
-    public function jsonErrorMessage()
+    public function jsonErrorMessage(): ?string
     {
         return $this->jsonErrorMessage;
     }
-
-    private $path;
-    private $jsonErrorCode;
-    private $jsonErrorMessage;
+    private ?string $jsonErrorMessage = null;
 }

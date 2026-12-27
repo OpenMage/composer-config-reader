@@ -18,6 +18,7 @@ use stdClass;
 
 /**
  * Validates composer data.
+ * @see \Eloquent\Composer\Configuration\ConfigurationValidatorTest
  */
 class ConfigurationValidator
 {
@@ -28,15 +29,11 @@ class ConfigurationValidator
      * @param Validator|null $validator The JSON schema validator to use.
      */
     public function __construct(
-        stdClass $schema = null,
-        Validator $validator = null
+        ?stdClass $schema = null,
+        ?Validator $validator = null
     ) {
-        if (null === $schema) {
-            $schema = $this->loadDefaultSchema();
-        }
-        if (null === $validator) {
-            $validator = new Validator();
-        }
+        $schema ??= $this->loadDefaultSchema();
+        $validator ??= new Validator();
 
         $this->schema = $schema;
         $this->validator = $validator;
@@ -59,14 +56,14 @@ class ConfigurationValidator
      *
      * @throws ConfigurationExceptionInterface If the data is invalid.
      */
-    public function validate($data)
+    public function validate($data): void
     {
         $this->validator->reset();
         $this->validator->check($data, $this->schema());
 
         if (!$this->validator->isValid()) {
             throw new InvalidConfigurationException(
-                $this->validator->getErrors()
+                $this->validator->getErrors(),
             );
         }
     }
@@ -76,7 +73,7 @@ class ConfigurationValidator
      *
      * @return stdClass The parsed schema.
      */
-    protected function loadDefaultSchema()
+    protected function loadDefaultSchema(): mixed
     {
         return json_decode(file_get_contents($this->defaultSchemaPath()));
     }
@@ -86,14 +83,14 @@ class ConfigurationValidator
      *
      * @return string The schema path.
      */
-    protected function defaultSchemaPath()
+    protected function defaultSchemaPath(): string
     {
         return implode(
             DIRECTORY_SEPARATOR,
-            array(dirname(__DIR__), 'etc', 'composer-schema.json')
+            [dirname(__DIR__), 'etc', 'composer-schema.json'],
         );
     }
 
-    private $schema;
-    private $validator;
+    private readonly ?\stdClass $schema;
+    private readonly ?\JsonSchema\Validator $validator;
 }

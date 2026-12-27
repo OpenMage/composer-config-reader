@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the Composer configuration reader package.
  *
@@ -21,15 +23,15 @@ final class InstallationMethod extends AbstractEnumeration
     /**
      * Automatic installation.
      */
-    const AUTO = 'auto';
+    public const AUTO = 'auto';
 
     /**
      * Installation from source.
      */
-    const SOURCE = 'source';
+    public const SOURCE = 'source';
 
     /**
      * Installation from dist.
      */
-    const DIST = 'dist';
+    public const DIST = 'dist';
 }
