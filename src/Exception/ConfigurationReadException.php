@@ -6,6 +6,7 @@ use Exception;
 
 /**
  * The configuration could not be read.
+ * @see \Eloquent\Composer\Configuration\Exception\ConfigurationReadExceptionTest
  */
 final class ConfigurationReadException extends Exception implements
     ConfigurationExceptionInterface
@@ -16,14 +17,12 @@ final class ConfigurationReadException extends Exception implements
      * @param string         $path     The path to the configuration.
      * @param Exception|null $previous The cause, if available.
      */
-    public function __construct($path, Exception $previous = null)
+    public function __construct(private $path, ?Exception $previous = null)
     {
-        $this->path = $path;
-
         parent::__construct(
-            sprintf("Unable to read Composer configuration from '%s'.", $path),
+            sprintf("Unable to read Composer configuration from '%s'.", $this->path),
             0,
-            $previous
+            $previous,
         );
     }
 
@@ -36,6 +35,4 @@ final class ConfigurationReadException extends Exception implements
     {
         return $this->path;
     }
-
-    private $path;
 }

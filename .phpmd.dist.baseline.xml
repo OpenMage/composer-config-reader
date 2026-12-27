@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<phpmd-baseline>
+  <violation rule="PHPMD\Rule\Design\CouplingBetweenObjects" file="src/ConfigurationReader.php"/>
+  <violation rule="PHPMD\Rule\Design\WeightedMethodCount" file="src/ConfigurationReader.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\ErrorControlOperator" file="src/ConfigurationReader.php" method="readJson"/>
+  <violation rule="PHPMD\Rule\CleanCode\StaticAccess" file="src/ConfigurationReader.php"/>
+  <violation rule="PHPMD\Rule\CleanCode\IfStatementAssignment" file="src/ConfigurationReader.php" method="defaultCacheDir"/>
+  <violation rule="PHPMD\Rule\CyclomaticComplexity" file="src/ConfigurationReader.php" method="defaultCacheDir"/>
+  <violation rule="PHPMD\Rule\CleanCode\ElseExpression" file="src/ConfigurationReader.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyFields" file="src/Element/Configuration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyMethods" file="src/Element/Configuration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="src/Element/Configuration.php"/>
+  <violation rule="PHPMD\Rule\Design\LongParameterList" file="src/Element/Configuration.php" method="__construct"/>
+  <violation rule="PHPMD\Rule\CleanCode\StaticAccess" file="src/Element/Configuration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyFields" file="src/Element/ProjectConfiguration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="src/Element/ProjectConfiguration.php"/>
+  <violation rule="PHPMD\Rule\Design\LongParameterList" file="src/Element/ProjectConfiguration.php" method="__construct"/>
+  <violation rule="PHPMD\Rule\CleanCode\StaticAccess" file="src/Element/ProjectConfiguration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyFields" file="src/Element/ScriptConfiguration.php"/>
+  <violation rule="PHPMD\Rule\Design\TooManyPublicMethods" file="src/Element/ScriptConfiguration.php"/>
+  <violation rule="PHPMD\Rule\Design\LongParameterList" file="src/Element/ScriptConfiguration.php" method="__construct"/>
+  <violation rule="PHPMD\Rule\Naming\LongVariable" file="src/Element/ScriptConfiguration.php"/>
+</phpmd-baseline>

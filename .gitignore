@@ -1,4 +1,8 @@
+/.cache
+/.ddev/config.yaml
+/.idea
 /.makefiles/
 /artifacts/
-/composer.lock
-/vendor/
+/build/
+/vendor
+composer.lock

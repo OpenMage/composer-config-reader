@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class SupportInformationTest extends TestCase
+final class SupportInformationTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repository = new SupportInformation(
             'foo',
@@ -16,36 +18,36 @@ class SupportInformationTest extends TestCase
             'qux',
             'doom',
             'splat',
-            'ping'
+            'ping',
         );
 
-        $this->assertSame('foo', $repository->email());
-        $this->assertSame('bar', $repository->issues());
-        $this->assertSame('baz', $repository->forum());
-        $this->assertSame('qux', $repository->wiki());
-        $this->assertSame('doom', $repository->irc());
-        $this->assertSame('splat', $repository->source());
-        $this->assertSame('ping', $repository->rawData());
+        self::assertSame('foo', $repository->email());
+        self::assertSame('bar', $repository->issues());
+        self::assertSame('baz', $repository->forum());
+        self::assertSame('qux', $repository->wiki());
+        self::assertSame('doom', $repository->irc());
+        self::assertSame('splat', $repository->source());
+        self::assertSame('ping', $repository->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $repository = new SupportInformation();
 
-        $this->assertNull($repository->email());
-        $this->assertNull($repository->issues());
-        $this->assertNull($repository->forum());
-        $this->assertNull($repository->wiki());
-        $this->assertNull($repository->irc());
-        $this->assertNull($repository->source());
-        $this->assertNull($repository->rawData());
+        self::assertNull($repository->email());
+        self::assertNull($repository->issues());
+        self::assertNull($repository->forum());
+        self::assertNull($repository->wiki());
+        self::assertNull($repository->irc());
+        self::assertNull($repository->source());
+        self::assertNull($repository->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new SupportInformation());
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

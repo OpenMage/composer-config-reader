@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 return new Configuration(
@@ -48,11 +50,11 @@ return new Configuration(
         null,
         null,
         null,
-        $rawData->config
+        $rawData->config,
     ),
     null,
     null,
     null,
     null,
-    $rawData
+    $rawData,
 );

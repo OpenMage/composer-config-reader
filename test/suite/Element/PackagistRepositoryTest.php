@@ -1,34 +1,36 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class PackagistRepositoryTest extends TestCase
+final class PackagistRepositoryTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repository = new PackagistRepository(false, 'foo');
 
-        $this->assertSame('', $repository->type());
-        $this->assertFalse($repository->isEnabled());
-        $this->assertSame('foo', $repository->rawData());
+        self::assertSame('', $repository->type());
+        self::assertFalse($repository->isEnabled());
+        self::assertSame('foo', $repository->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $repository = new PackagistRepository(true);
 
-        $this->assertNull($repository->rawData());
+        self::assertNull($repository->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new PackagistRepository(false));
 
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

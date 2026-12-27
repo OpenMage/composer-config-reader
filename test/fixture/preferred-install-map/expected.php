@@ -53,11 +53,11 @@ return new Configuration(
         null,
         null,
         null,
-        $rawData->config
+        $rawData->config,
     ),
     null,
     null,
     null,
     null,
-    $rawData
+    $rawData,
 );

@@ -1,4 +1,4 @@
-> # No longer maintained
+> # No longer maintained (by original author)
 >
 > This package is no longer maintained. See [this statement] for more info.
 >

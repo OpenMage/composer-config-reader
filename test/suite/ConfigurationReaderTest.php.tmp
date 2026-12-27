@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration;
 
 use Eloquent\Composer\Configuration\Exception\ConfigurationReadException;
@@ -8,7 +10,7 @@ use Eloquent\Phony\Phpunit\Phony;
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class ConfigurationReaderTest extends TestCase
+final class ConfigurationReaderTest extends TestCase
 {
     protected function setUp(): void
     {
@@ -25,19 +27,22 @@ class ConfigurationReaderTest extends TestCase
         Phony::restoreGlobalFunctions();
     }
 
-    public function testConstructor()
+    public function testConstructor(): void
     {
-        $this->assertSame($this->validator, $this->reader->validator());
+        self::assertSame($this->validator, $this->reader->validator());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $reader = new ConfigurationReader();
 
-        $this->assertInstanceOf(__NAMESPACE__ . '\ConfigurationValidator', $reader->validator());
+        self::assertInstanceOf(__NAMESPACE__ . '\ConfigurationValidator', $reader->validator());
     }
 
-    public function readData()
+    /**
+     * @return array{string}[]
+     */
+    public static function readData(): array
     {
         $data = [];
 
@@ -52,10 +57,8 @@ class ConfigurationReaderTest extends TestCase
         return $data;
     }
 
-    /**
-     * @dataProvider readData
-     */
-    public function testRead($name)
+    #[\PHPUnit\Framework\Attributes\DataProvider('readData')]
+    public function testRead($name): void
     {
         $jsonData = \file_get_contents(__DIR__ . "/../fixture/$name/composer.json");
         $rawData = json_decode($jsonData);
@@ -63,10 +66,10 @@ class ConfigurationReaderTest extends TestCase
         $this->fileGetContents->with('/path/to/configuration')->returns($jsonData);
         $this->getenv->with('COMPOSER_CACHE_DIR')->returns('/path/to/composer/cache');
 
-        $this->assertEquals($expected, $this->reader->read('/path/to/configuration'));
+        self::assertEquals($expected, $this->reader->read('/path/to/configuration'));
     }
 
-    public function testReadFailureFilesystem()
+    public function testReadFailureFilesystem(): void
     {
         $this->fileGetContents->returns(false);
 
@@ -74,7 +77,7 @@ class ConfigurationReaderTest extends TestCase
         $this->reader->read('/path/to/configuration');
     }
 
-    public function testReadFailureInvalidJSON()
+    public function testReadFailureInvalidJSON(): void
     {
         $this->fileGetContents->returns('{');
 
@@ -82,7 +85,7 @@ class ConfigurationReaderTest extends TestCase
         $this->reader->read('/path/to/configuration');
     }
 
-    public function testReadReal()
+    public function testReadReal(): void
     {
         $this->fileGetContents->forwards();
         $this->getenv->with('COMPOSER_CACHE_DIR')->returns('/path/to/composer/cache');
@@ -103,7 +106,7 @@ class ConfigurationReaderTest extends TestCase
                     'ezzatron@gmail.com',
                     'http://ezzatron.com/',
                     null,
-                    $rawData->authors[0]
+                    $rawData->authors[0],
                 ),
             ],
             null,
@@ -144,7 +147,7 @@ class ConfigurationReaderTest extends TestCase
                 '/path/to/composer/cache',
                 '/path/to/composer/cache/files',
                 '/path/to/composer/cache/repo',
-                '/path/to/composer/cache/vcs'
+                '/path/to/composer/cache/vcs',
             ),
             null,
             (object) [
@@ -154,13 +157,13 @@ class ConfigurationReaderTest extends TestCase
             ],
             null,
             null,
-            $rawData
+            $rawData,
         );
 
-        $this->assertEquals($expected, $this->reader->read($path));
+        self::assertEquals($expected, $this->reader->read($path));
     }
 
-    public function defaultCacheDirData()
+    public static function defaultCacheDirData(): array
     {
         return [
             'COMPOSER_CACHE_DIR set' => [
@@ -226,10 +229,8 @@ class ConfigurationReaderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider defaultCacheDirData
-     */
-    public function testDefaultCacheDir(array $environment, array $constants, $expected)
+    #[\PHPUnit\Framework\Attributes\DataProvider('defaultCacheDirData')]
+    public function testDefaultCacheDir(array $environment, array $constants, ?string $expected): void
     {
         foreach ($environment as $name => $value) {
             $this->getenv->with($name)->returns($value);
@@ -241,8 +242,7 @@ class ConfigurationReaderTest extends TestCase
 
         $readerObject = new ReflectionObject($this->reader);
         $defaultCacheDirMethod = $readerObject->getMethod('defaultCacheDir');
-        $defaultCacheDirMethod->setAccessible(true);
 
-        $this->assertSame($expected, $defaultCacheDirMethod->invoke($this->reader));
+        self::assertSame($expected, $defaultCacheDirMethod->invoke($this->reader));
     }
 }

@@ -4,6 +4,7 @@ namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents configuration specific to project-type packages.
+ * @see \Eloquent\Composer\Configuration\Element\ProjectConfigurationTest
  */
 class ProjectConfiguration
 {
@@ -35,8 +36,8 @@ class ProjectConfiguration
         $processTimeout = null,
         $useIncludePath = null,
         $preferredInstall = null,
-        array $githubProtocols = null,
-        array $githubOauth = null,
+        ?array $githubProtocols = null,
+        ?array $githubOauth = null,
         $vendorDir = null,
         $binDir = null,
         $cacheDir = null,
@@ -48,32 +49,18 @@ class ProjectConfiguration
         $prependAutoloader = null,
         $autoloaderSuffix = null,
         $optimizeAutoloader = null,
-        array $githubDomains = null,
+        ?array $githubDomains = null,
         $notifyOnInstall = null,
-        VcsChangePolicy $discardChanges = null,
+        ?VcsChangePolicy $discardChanges = null,
         $rawData = null
     ) {
-        if (null === $processTimeout) {
-            $processTimeout = 300;
-        }
-        if (null === $useIncludePath) {
-            $useIncludePath = false;
-        }
-        if (null === $preferredInstall) {
-            $preferredInstall = InstallationMethod::AUTO();
-        }
-        if (null === $githubProtocols) {
-            $githubProtocols = ['git', 'https'];
-        }
-        if (null === $githubOauth) {
-            $githubOauth = [];
-        }
-        if (null === $vendorDir) {
-            $vendorDir = 'vendor';
-        }
-        if (null === $binDir) {
-            $binDir = 'vendor/bin';
-        }
+        $processTimeout ??= 300;
+        $useIncludePath ??= false;
+        $preferredInstall ??= InstallationMethod::AUTO();
+        $githubProtocols ??= ['git', 'https'];
+        $githubOauth ??= [];
+        $vendorDir ??= 'vendor';
+        $binDir ??= 'vendor/bin';
         if (null === $cacheFilesDir && null !== $cacheDir) {
             $cacheFilesDir = $cacheDir . '/files';
         }
@@ -83,27 +70,13 @@ class ProjectConfiguration
         if (null === $cacheVcsDir && null !== $cacheDir) {
             $cacheVcsDir = $cacheDir . '/vcs';
         }
-        if (null === $cacheFilesTtl) {
-            $cacheFilesTtl = 15552000;
-        }
-        if (null === $cacheFilesMaxsize) {
-            $cacheFilesMaxsize = 314572800;
-        }
-        if (null === $prependAutoloader) {
-            $prependAutoloader = true;
-        }
-        if (null === $optimizeAutoloader) {
-            $optimizeAutoloader = false;
-        }
-        if (null === $githubDomains) {
-            $githubDomains = ['github.com'];
-        }
-        if (null === $notifyOnInstall) {
-            $notifyOnInstall = true;
-        }
-        if (null === $discardChanges) {
-            $discardChanges = VcsChangePolicy::IGNORE();
-        }
+        $cacheFilesTtl ??= 15552000;
+        $cacheFilesMaxsize ??= 314572800;
+        $prependAutoloader ??= true;
+        $optimizeAutoloader ??= false;
+        $githubDomains ??= ['github.com'];
+        $notifyOnInstall ??= true;
+        $discardChanges ??= VcsChangePolicy::IGNORE();
 
         $this->processTimeout = $processTimeout;
         $this->useIncludePath = $useIncludePath;
@@ -163,7 +136,7 @@ class ProjectConfiguration
      *
      * @return array<integer,string> The protocols to use when cloning from GitHub.
      */
-    public function githubProtocols()
+    public function githubProtocols(): array
     {
         return $this->githubProtocols;
     }
@@ -173,7 +146,7 @@ class ProjectConfiguration
      *
      * @return array<string,string> The GitHub OAuth tokens.
      */
-    public function githubOauth()
+    public function githubOauth(): array
     {
         return $this->githubOauth;
     }
@@ -294,7 +267,7 @@ class ProjectConfiguration
      *
      * @return array<integer,string> The list of domains to use in GitHub mode.
      */
-    public function githubDomains()
+    public function githubDomains(): array
     {
         return $this->githubDomains;
     }
@@ -315,7 +288,7 @@ class ProjectConfiguration
      *
      * @return VcsChangePolicy The policy for how to treat version control changes when installing or updating.
      */
-    public function discardChanges()
+    public function discardChanges(): ?\Eloquent\Composer\Configuration\Element\VcsChangePolicy
     {
         return $this->discardChanges;
     }
@@ -333,8 +306,8 @@ class ProjectConfiguration
     private $processTimeout;
     private $useIncludePath;
     private $preferredInstall;
-    private $githubProtocols;
-    private $githubOauth;
+    private readonly ?array $githubProtocols;
+    private readonly ?array $githubOauth;
     private $vendorDir;
     private $binDir;
     private $cacheDir;
@@ -346,8 +319,8 @@ class ProjectConfiguration
     private $prependAutoloader;
     private $autoloaderSuffix;
     private $optimizeAutoloader;
-    private $githubDomains;
+    private readonly ?array $githubDomains;
     private $notifyOnInstall;
-    private $discardChanges;
+    private readonly ?\Eloquent\Composer\Configuration\Element\VcsChangePolicy $discardChanges;
     private $rawData;
 }

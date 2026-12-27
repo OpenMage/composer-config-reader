@@ -12,24 +12,63 @@
         }
     ],
     "require": {
-        "php": ">=7.2",
+        "php": ">=8.2",
         "eloquent/enumeration": "^6",
         "justinrainbow/json-schema": "^5 || ^6"
     },
     "require-dev": {
-        "eloquent/code-style": "^1",
-        "eloquent/phony-phpunit": "^6",
-        "friendsofphp/php-cs-fixer": "^2",
-        "phpunit/phpunit": "^8"
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "phpmd/phpmd": "^2.15",
+        "friendsofphp/php-cs-fixer": "^3.67",
+        "rector/rector": "^2.1.2"
+    },
+    "replace": {
+        "eloquent/composer-config-reader": "*",
+        "flyingmana/composer-config-reader": "*"
     },
     "autoload": {
         "psr-4": {
             "Eloquent\\Composer\\Configuration\\": "src"
         }
     },
-    "extra": {
-        "branch-alias": {
-            "dev-master": "3.0.x-dev"
+    "scripts": {
+        "php-cs-fixer:test": "vendor/bin/php-cs-fixer fix --dry-run --diff",
+        "php-cs-fixer:fix": "vendor/bin/php-cs-fixer fix",
+        "phpmd:test": "vendor/bin/phpmd src text .phpmd.dist.xml --color --cache --cache-file .cache/.phpmd.cache.php --baseline-file .phpmd.dist.baseline.xml --report-file build/phpmd/report.html",
+        "phpmd:baseline": "vendor/bin/phpmd src html .phpmd.dist.xml --color --cache --cache-file .cache/.phpmd.cache.php --baseline-file .phpmd.dist.baseline.xml --report-file build/phpmd/report.html --update-baseline --generate-baseline",
+        "phpstan:test": "XDEBUG_MODE=off php vendor/bin/phpstan analyze",
+        "phpstan:baseline": "XDEBUG_MODE=off php vendor/bin/phpstan analyze -b .phpstan.dist.baseline.php",
+        "phpunit:test": "XDEBUG_MODE=off php vendor/bin/phpunit --configuration .phpunit.dist.xml --no-coverage",
+        "phpunit:coverage": "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration .phpunit.dist.xml --testdox",
+        "phpunit:coverage-local": "XDEBUG_MODE=coverage php vendor/bin/phpunit --configuration .phpunit.dist.xml --coverage-html build/coverage-composer-plugin --testdox",
+        "rector:test": "vendor/bin/rector process --config .rector.php --dry-run",
+        "rector:fix": "vendor/bin/rector process --config .rector.php"
+    },
+    "scripts-descriptions": {
+        "php-cs-fixer:test": "Run php-cs-fixer",
+        "php-cs-fixer:fix": "Run php-cs-fixer and fix issues",
+        "phpmd:test": "Run phpmd",
+        "phpmd:baseline": "Run phpmd and update baseline",
+        "phpstan:test": "Run phpstan",
+        "phpstan:baseline": "Run phpstan and update baseline",
+        "phpunit:test": "Run PHPUnit",
+        "phpunit:coverage": "Run PHPUnit with code coverage (requires XDEBUG enabled)",
+        "phpunit:coverage-local": "Run PHPUnit with local HTML code coverage (requires XDEBUG enabled)",
+        "rector:test": "Run rector",
+        "rector:fix": "Run rector and fix issues"
+    },
+    "funding": [
+        {
+            "type": "opencollective",
+            "url": "https://opencollective.com/openmage"
+        },
+        {
+            "type": "github",
+            "url": "https://github.com/sreichel"
         }
-    }
+    ]
 }

@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents the hook scripts for a package.
+ * @see \Eloquent\Composer\Configuration\Element\ScriptConfigurationTest
  */
 class ScriptConfiguration
 {
@@ -29,72 +32,40 @@ class ScriptConfiguration
      * @param mixed                      $rawData                The raw data describing the script configuration.
      */
     public function __construct(
-        array $preInstallCmd = null,
-        array $postInstallCmd = null,
-        array $preUpdateCmd = null,
-        array $postUpdateCmd = null,
-        array $preStatusCmd = null,
-        array $postStatusCmd = null,
-        array $prePackageInstall = null,
-        array $postPackageInstall = null,
-        array $prePackageUpdate = null,
-        array $postPackageUpdate = null,
-        array $prePackageUninstall = null,
-        array $postPackageUninstall = null,
-        array $preAutoloadDump = null,
-        array $postAutoloadDump = null,
-        array $postRootPackageInstall = null,
-        array $postCreateProjectCmd = null,
+        ?array $preInstallCmd = null,
+        ?array $postInstallCmd = null,
+        ?array $preUpdateCmd = null,
+        ?array $postUpdateCmd = null,
+        ?array $preStatusCmd = null,
+        ?array $postStatusCmd = null,
+        ?array $prePackageInstall = null,
+        ?array $postPackageInstall = null,
+        ?array $prePackageUpdate = null,
+        ?array $postPackageUpdate = null,
+        ?array $prePackageUninstall = null,
+        ?array $postPackageUninstall = null,
+        ?array $preAutoloadDump = null,
+        ?array $postAutoloadDump = null,
+        ?array $postRootPackageInstall = null,
+        ?array $postCreateProjectCmd = null,
         $rawData = null
     ) {
-        if (null === $preInstallCmd) {
-            $preInstallCmd = [];
-        }
-        if (null === $postInstallCmd) {
-            $postInstallCmd = [];
-        }
-        if (null === $preUpdateCmd) {
-            $preUpdateCmd = [];
-        }
-        if (null === $postUpdateCmd) {
-            $postUpdateCmd = [];
-        }
-        if (null === $preStatusCmd) {
-            $preStatusCmd = [];
-        }
-        if (null === $postStatusCmd) {
-            $postStatusCmd = [];
-        }
-        if (null === $prePackageInstall) {
-            $prePackageInstall = [];
-        }
-        if (null === $postPackageInstall) {
-            $postPackageInstall = [];
-        }
-        if (null === $prePackageUpdate) {
-            $prePackageUpdate = [];
-        }
-        if (null === $postPackageUpdate) {
-            $postPackageUpdate = [];
-        }
-        if (null === $prePackageUninstall) {
-            $prePackageUninstall = [];
-        }
-        if (null === $postPackageUninstall) {
-            $postPackageUninstall = [];
-        }
-        if (null === $preAutoloadDump) {
-            $preAutoloadDump = [];
-        }
-        if (null === $postAutoloadDump) {
-            $postAutoloadDump = [];
-        }
-        if (null === $postRootPackageInstall) {
-            $postRootPackageInstall = [];
-        }
-        if (null === $postCreateProjectCmd) {
-            $postCreateProjectCmd = [];
-        }
+        $preInstallCmd ??= [];
+        $postInstallCmd ??= [];
+        $preUpdateCmd ??= [];
+        $postUpdateCmd ??= [];
+        $preStatusCmd ??= [];
+        $postStatusCmd ??= [];
+        $prePackageInstall ??= [];
+        $postPackageInstall ??= [];
+        $prePackageUpdate ??= [];
+        $postPackageUpdate ??= [];
+        $prePackageUninstall ??= [];
+        $postPackageUninstall ??= [];
+        $preAutoloadDump ??= [];
+        $postAutoloadDump ??= [];
+        $postRootPackageInstall ??= [];
+        $postCreateProjectCmd ??= [];
 
         $this->preInstallCmd = $preInstallCmd;
         $this->postInstallCmd = $postInstallCmd;
@@ -120,7 +91,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-install commands.
      */
-    public function preInstallCmd()
+    public function preInstallCmd(): array
     {
         return $this->preInstallCmd;
     }
@@ -130,7 +101,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-install commands.
      */
-    public function postInstallCmd()
+    public function postInstallCmd(): array
     {
         return $this->postInstallCmd;
     }
@@ -140,7 +111,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-update commands.
      */
-    public function preUpdateCmd()
+    public function preUpdateCmd(): array
     {
         return $this->preUpdateCmd;
     }
@@ -150,7 +121,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-update commands.
      */
-    public function postUpdateCmd()
+    public function postUpdateCmd(): array
     {
         return $this->postUpdateCmd;
     }
@@ -160,7 +131,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-status commands.
      */
-    public function preStatusCmd()
+    public function preStatusCmd(): array
     {
         return $this->preStatusCmd;
     }
@@ -170,7 +141,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-status commands.
      */
-    public function postStatusCmd()
+    public function postStatusCmd(): array
     {
         return $this->postStatusCmd;
     }
@@ -180,7 +151,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-package-install commands.
      */
-    public function prePackageInstall()
+    public function prePackageInstall(): array
     {
         return $this->prePackageInstall;
     }
@@ -190,7 +161,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-package-install commands.
      */
-    public function postPackageInstall()
+    public function postPackageInstall(): array
     {
         return $this->postPackageInstall;
     }
@@ -200,7 +171,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-package-update commands.
      */
-    public function prePackageUpdate()
+    public function prePackageUpdate(): array
     {
         return $this->prePackageUpdate;
     }
@@ -210,7 +181,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-package-update commands.
      */
-    public function postPackageUpdate()
+    public function postPackageUpdate(): array
     {
         return $this->postPackageUpdate;
     }
@@ -220,7 +191,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-package-uninstall commands.
      */
-    public function prePackageUninstall()
+    public function prePackageUninstall(): array
     {
         return $this->prePackageUninstall;
     }
@@ -230,7 +201,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-package-uninstall commands.
      */
-    public function postPackageUninstall()
+    public function postPackageUninstall(): array
     {
         return $this->postPackageUninstall;
     }
@@ -240,7 +211,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The pre-autoload-dump commands.
      */
-    public function preAutoloadDump()
+    public function preAutoloadDump(): array
     {
         return $this->preAutoloadDump;
     }
@@ -250,7 +221,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-autoload-dump commands.
      */
-    public function postAutoloadDump()
+    public function postAutoloadDump(): array
     {
         return $this->postAutoloadDump;
     }
@@ -260,7 +231,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-root-package-install commands.
      */
-    public function postRootPackageInstall()
+    public function postRootPackageInstall(): array
     {
         return $this->postRootPackageInstall;
     }
@@ -270,7 +241,7 @@ class ScriptConfiguration
      *
      * @return array<integer,string> The post-create-project commands.
      */
-    public function postCreateProjectCmd()
+    public function postCreateProjectCmd(): array
     {
         return $this->postCreateProjectCmd;
     }
@@ -285,21 +256,21 @@ class ScriptConfiguration
         return $this->rawData;
     }
 
-    private $preInstallCmd;
-    private $postInstallCmd;
-    private $preUpdateCmd;
-    private $postUpdateCmd;
-    private $preStatusCmd;
-    private $postStatusCmd;
-    private $prePackageInstall;
-    private $postPackageInstall;
-    private $prePackageUpdate;
-    private $postPackageUpdate;
-    private $prePackageUninstall;
-    private $postPackageUninstall;
-    private $preAutoloadDump;
-    private $postAutoloadDump;
-    private $postRootPackageInstall;
-    private $postCreateProjectCmd;
+    private readonly ?array $preInstallCmd;
+    private readonly ?array $postInstallCmd;
+    private readonly ?array $preUpdateCmd;
+    private readonly ?array $postUpdateCmd;
+    private readonly ?array $preStatusCmd;
+    private readonly ?array $postStatusCmd;
+    private readonly ?array $prePackageInstall;
+    private readonly ?array $postPackageInstall;
+    private readonly ?array $prePackageUpdate;
+    private readonly ?array $postPackageUpdate;
+    private readonly ?array $prePackageUninstall;
+    private readonly ?array $postPackageUninstall;
+    private readonly ?array $preAutoloadDump;
+    private readonly ?array $postAutoloadDump;
+    private readonly ?array $postRootPackageInstall;
+    private readonly ?array $postCreateProjectCmd;
     private $rawData;
 }

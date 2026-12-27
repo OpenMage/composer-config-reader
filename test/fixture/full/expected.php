@@ -11,7 +11,7 @@ return new Configuration(
     'custom-package-type',
     ['logging', 'events', 'database', 'redis', 'templating'],
     'http://example.org/',
-    new DateTime('2011-11-11 11:11:11'),
+    \Carbon\Carbon::parse('2011-11-11 11:11:11'),
     ['LGPL-2.1', 'GPL-3.0+'],
     [
         new Author(
@@ -19,14 +19,14 @@ return new Configuration(
             'naderman@naderman.de',
             'http://www.naderman.de',
             'Developer',
-            $rawData->authors[0]
+            $rawData->authors[0],
         ),
         new Author(
             'Jordi Boggiano',
             'j.boggiano@seld.be',
             'http://seld.be',
             'Developer',
-            $rawData->authors[1]
+            $rawData->authors[1],
         ),
     ],
     new SupportInformation(
@@ -36,7 +36,7 @@ return new Configuration(
         'https://github.com/composer/composer/wiki',
         'irc://irc.freenode.org/composer',
         'https://github.com/composer/composer',
-        $rawData->support
+        $rawData->support,
     ),
     [
         'monolog/monolog' => '1.0.*@beta',
@@ -81,7 +81,7 @@ return new Configuration(
             'composer',
             'http://packages.example.com',
             null,
-            $rawData->repositories[0]
+            $rawData->repositories[0],
         ),
         new Repository(
             'composer',
@@ -91,19 +91,19 @@ return new Configuration(
                     'verify_peer' => true,
                 ],
             ],
-            $rawData->repositories[1]
+            $rawData->repositories[1],
         ),
         new Repository(
             'vcs',
             'https://github.com/Seldaek/monolog',
             null,
-            $rawData->repositories[2]
+            $rawData->repositories[2],
         ),
         new Repository(
             'pear',
             'http://pear2.php.net',
             null,
-            $rawData->repositories[3]
+            $rawData->repositories[3],
         ),
         new PackageRepository(
             [
@@ -120,7 +120,7 @@ return new Configuration(
                 ],
             ],
             null,
-            $rawData->repositories[4]
+            $rawData->repositories[4],
         ),
     ],
     new ProjectConfiguration(
@@ -143,7 +143,7 @@ return new Configuration(
         ['hostC', 'hostD'],
         false,
         VcsChangePolicy::DISCARD(),
-        $rawData->config
+        $rawData->config,
     ),
     new ScriptConfiguration(
         ['MyVendor\MyClass::preInstall'],
@@ -165,13 +165,13 @@ return new Configuration(
         ['MyVendor\MyClass::postAutoloadDump'],
         ['MyVendor\MyClass::postRootPackageInstall'],
         ['MyVendor\MyClass::postCreateProjectCmd'],
-        $rawData->scripts
+        $rawData->scripts,
     ),
     $rawData->extra,
     ['bin/my-script', 'bin/my-other-script'],
     new ArchiveConfiguration(
         ['patternA', 'patternB'],
-        $rawData->archive
+        $rawData->archive,
     ),
-    $rawData
+    $rawData,
 );

@@ -1,0 +1,213 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eloquent\Composer\Configuration\Element;
+
+use Eloquent\Phony\Phpunit\Phony;
+use PHPUnit\Framework\TestCase;
+use ReflectionObject;
+
+final class ConfigurationTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->time = Phony::mock('DateTime')->get();
+        $this->authors = [
+            Phony::mock(__NAMESPACE__ . '\Author')->get(),
+            Phony::mock(__NAMESPACE__ . '\Author')->get(),
+        ];
+        $this->support = Phony::mock(__NAMESPACE__ . '\SupportInformation')->get();
+        $this->minimumStability = Stability::DEV();
+        $this->repositories = [
+            Phony::mock(__NAMESPACE__ . '\Repository')->get(),
+            Phony::mock(__NAMESPACE__ . '\Repository')->get(),
+        ];
+        $this->config = Phony::mock(__NAMESPACE__ . '\ProjectConfiguration')->get();
+        $this->scripts = Phony::mock(__NAMESPACE__ . '\ScriptConfiguration')->get();
+        $this->archive = Phony::mock(__NAMESPACE__ . '\ArchiveConfiguration')->get();
+        $this->configuration = new Configuration(
+            'foo',
+            'bar',
+            'baz',
+            'qux',
+            ['doom', 'splat'],
+            'ping',
+            $this->time,
+            ['pong', 'prong'],
+            $this->authors,
+            $this->support,
+            ['pang' => 'peng'],
+            ['pung' => 'pip'],
+            ['pop' => 'pap'],
+            ['pep' => 'pup'],
+            ['bat' => 'bet'],
+            ['bit' => 'bot'],
+            [
+                'flim' => ['flam', 'jim'],
+                'jam' => ['jem'],
+            ],
+            [
+                'but' => ['tat', 'tart'],
+                'wert' => ['wurt'],
+            ],
+            ['tet', 'tit'],
+            ['tot', 'tut'],
+            ['mat', 'met'],
+            'mit',
+            $this->minimumStability,
+            true,
+            $this->repositories,
+            $this->config,
+            $this->scripts,
+            'mot',
+            ['mut', 'rat'],
+            $this->archive,
+            'ret',
+        );
+    }
+
+    public function testNoPublicMembers(): void
+    {
+        $reflector = new ReflectionObject($this->configuration);
+        foreach ($reflector->getProperties() as $property) {
+            self::assertFalse($property->isPublic());
+        }
+    }
+
+    public function testConstructor(): void
+    {
+        self::assertSame('foo', $this->configuration->name());
+        self::assertSame('bar', $this->configuration->description());
+        self::assertSame('baz', $this->configuration->version());
+        self::assertSame('qux', $this->configuration->type());
+        self::assertSame(['doom', 'splat'], $this->configuration->keywords());
+        self::assertSame('ping', $this->configuration->homepage());
+        self::assertSame($this->time, $this->configuration->time());
+        self::assertSame(['pong', 'prong'], $this->configuration->license());
+        self::assertSame($this->authors, $this->configuration->authors());
+        self::assertSame($this->support, $this->configuration->support());
+        self::assertSame(['pang' => 'peng'], $this->configuration->dependencies());
+        self::assertSame(['pung' => 'pip'], $this->configuration->devDependencies());
+        self::assertSame(['pop' => 'pap'], $this->configuration->conflict());
+        self::assertSame(['pep' => 'pup'], $this->configuration->replace());
+        self::assertSame(['bat' => 'bet'], $this->configuration->provide());
+        self::assertSame(['bit' => 'bot'], $this->configuration->suggest());
+        self::assertSame([
+            'but' => ['tat', 'tart'],
+            'wert' => ['wurt'],
+        ], $this->configuration->autoloadPsr0());
+        self::assertSame(['tet', 'tit'], $this->configuration->autoloadClassmap());
+        self::assertSame(['tot', 'tut'], $this->configuration->autoloadFiles());
+        self::assertSame(['mat', 'met'], $this->configuration->includePath());
+        self::assertSame('mit', $this->configuration->targetDir());
+        self::assertSame($this->minimumStability, $this->configuration->minimumStability());
+        self::assertTrue($this->configuration->preferStable());
+        self::assertSame($this->repositories, $this->configuration->repositories());
+        self::assertSame($this->config, $this->configuration->config());
+        self::assertSame($this->scripts, $this->configuration->scripts());
+        self::assertSame('mot', $this->configuration->extra());
+        self::assertSame(['mut', 'rat'], $this->configuration->bin());
+        self::assertSame($this->archive, $this->configuration->archive());
+        self::assertSame('ret', $this->configuration->rawData());
+    }
+
+    public function testConstructorDefaults(): void
+    {
+        $this->configuration = new Configuration();
+
+        self::assertNull($this->configuration->name());
+        self::assertNull($this->configuration->description());
+        self::assertNull($this->configuration->version());
+        self::assertSame('library', $this->configuration->type());
+        self::assertSame([], $this->configuration->keywords());
+        self::assertNull($this->configuration->homepage());
+        self::assertNull($this->configuration->time());
+        self::assertSame([], $this->configuration->license());
+        self::assertSame([], $this->configuration->authors());
+        self::assertInstanceOf(__NAMESPACE__ . '\SupportInformation', $this->configuration->support());
+        self::assertSame([], $this->configuration->dependencies());
+        self::assertSame([], $this->configuration->devDependencies());
+        self::assertSame([], $this->configuration->conflict());
+        self::assertSame([], $this->configuration->replace());
+        self::assertSame([], $this->configuration->provide());
+        self::assertSame([], $this->configuration->suggest());
+        self::assertSame([], $this->configuration->autoloadPsr0());
+        self::assertSame([], $this->configuration->autoloadClassmap());
+        self::assertSame([], $this->configuration->autoloadFiles());
+        self::assertSame([], $this->configuration->includePath());
+        self::assertNull($this->configuration->targetDir());
+        self::assertSame(Stability::STABLE(), $this->configuration->minimumStability());
+        self::assertFalse($this->configuration->preferStable());
+        self::assertSame([], $this->configuration->repositories());
+        self::assertInstanceOf(__NAMESPACE__ . '\ProjectConfiguration', $this->configuration->config());
+        self::assertInstanceOf(__NAMESPACE__ . '\ScriptConfiguration', $this->configuration->scripts());
+        self::assertNull($this->configuration->extra());
+        self::assertSame([], $this->configuration->bin());
+        self::assertInstanceOf(__NAMESPACE__ . '\ArchiveConfiguration', $this->configuration->archive());
+        self::assertNull($this->configuration->rawData());
+    }
+
+    public function testProjectName(): void
+    {
+        $configuration = new Configuration('foo/bar/baz');
+
+        self::assertSame('baz', $configuration->projectName());
+
+        $configuration = new Configuration();
+
+        self::assertNull($configuration->projectName());
+    }
+
+    public function testVendorName(): void
+    {
+        $configuration = new Configuration('foo/bar/baz');
+
+        self::assertSame('foo/bar', $configuration->vendorName());
+
+        $configuration = new Configuration();
+
+        self::assertNull($configuration->vendorName());
+
+        $configuration = new Configuration('foo');
+
+        self::assertNull($configuration->vendorName());
+    }
+
+    public function testAllDependencies(): void
+    {
+        self::assertSame([
+            'pang' => 'peng',
+            'pung' => 'pip',
+        ], $this->configuration->allDependencies());
+    }
+
+    public function testAllPsr0SourcePaths(): void
+    {
+        self::assertSame([
+            'tat',
+            'tart',
+            'wurt',
+        ], $this->configuration->allPsr0SourcePaths());
+    }
+
+    public function testAllSourcePaths(): void
+    {
+        self::assertSame([
+            'flam',
+            'jim',
+            'jem',
+            'tat',
+            'tart',
+            'wurt',
+            'tet',
+            'tit',
+            'tot',
+            'tut',
+            'mat',
+            'met',
+        ], $this->configuration->allSourcePaths());
+    }
+}
