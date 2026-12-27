@@ -20,9 +20,7 @@ class PackagistRepository implements RepositoryInterface
     public function __construct(
         private $isEnabled,
         private $rawData = null,
-    )
-    {
-    }
+    ) {}
 
     /**
      * Returns true if the Packagist repository is enabled.

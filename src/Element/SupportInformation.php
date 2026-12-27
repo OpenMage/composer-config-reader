@@ -29,9 +29,7 @@ class SupportInformation
         private $irc = null,
         private $source = null,
         private $rawData = null,
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the support email address.

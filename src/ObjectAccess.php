@@ -18,9 +18,7 @@ class ObjectAccess
      */
     public function __construct(
         private readonly stdClass $data,
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the internal object.

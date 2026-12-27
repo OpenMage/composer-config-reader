@@ -25,9 +25,7 @@ class Author
         private $homepage = null,
         private $role = null,
         private $rawData = null,
-    )
-    {
-    }
+    ) {}
 
     /**
      * Get the author's name.
