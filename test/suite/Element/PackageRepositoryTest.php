@@ -1,43 +1,45 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class PackageRepositoryTest extends TestCase
+final class PackageRepositoryTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $repository = new PackageRepository(
             ['foo' => 'bar'],
             ['baz' => 'qux'],
-            'doom'
+            'doom',
         );
 
-        $this->assertSame('package', $repository->type());
-        $this->assertSame(['foo' => 'bar'], $repository->packageData());
-        $this->assertSame(['baz' => 'qux'], $repository->options());
-        $this->assertSame('doom', $repository->rawData());
+        self::assertSame('package', $repository->type());
+        self::assertSame(['foo' => 'bar'], $repository->packageData());
+        self::assertSame(['baz' => 'qux'], $repository->options());
+        self::assertSame('doom', $repository->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $repository = new PackageRepository(
-            ['foo' => 'bar']
+            ['foo' => 'bar'],
         );
 
-        $this->assertSame([], $repository->options());
-        $this->assertNull($repository->rawData());
+        self::assertSame([], $repository->options());
+        self::assertNull($repository->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(
-            new PackageRepository(['foo' => 'bar'])
+            new PackageRepository(['foo' => 'bar']),
         );
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

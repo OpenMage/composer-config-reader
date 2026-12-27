@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use Eloquent\Enumeration\AbstractEnumeration;
@@ -12,15 +14,15 @@ final class VcsChangePolicy extends AbstractEnumeration
     /**
      * Ignore working copy changes.
      */
-    const IGNORE = false;
+    public const IGNORE = false;
 
     /**
      * Discard working copy changes.
      */
-    const DISCARD = true;
+    public const DISCARD = true;
 
     /**
      * Stash working copy changes and re-apply.
      */
-    const STASH = 'stash';
+    public const STASH = 'stash';
 }

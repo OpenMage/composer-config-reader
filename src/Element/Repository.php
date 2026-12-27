@@ -4,6 +4,7 @@ namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents a standard repository.
+ * @see \Eloquent\Composer\Configuration\Element\RepositoryTest
  */
 class Repository extends AbstractRepository
 {
@@ -17,17 +18,15 @@ class Repository extends AbstractRepository
      */
     public function __construct(
         $type,
-        $uri = null,
-        array $options = null,
+        private $uri = null,
+        ?array $options = null,
         $rawData = null
     ) {
         parent::__construct(
             $type,
             $options,
-            $rawData
+            $rawData,
         );
-
-        $this->uri = $uri;
     }
 
     /**
@@ -39,6 +38,4 @@ class Repository extends AbstractRepository
     {
         return $this->uri;
     }
-
-    private $uri;
 }

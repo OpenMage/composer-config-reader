@@ -1,46 +1,48 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class AuthorTest extends TestCase
+final class AuthorTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $author = new Author(
             'foo',
             'bar',
             'baz',
             'qux',
-            'doom'
+            'doom',
         );
 
-        $this->assertSame('foo', $author->name());
-        $this->assertSame('bar', $author->email());
-        $this->assertSame('baz', $author->homepage());
-        $this->assertSame('qux', $author->role());
-        $this->assertSame('doom', $author->rawData());
+        self::assertSame('foo', $author->name());
+        self::assertSame('bar', $author->email());
+        self::assertSame('baz', $author->homepage());
+        self::assertSame('qux', $author->role());
+        self::assertSame('doom', $author->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $author = new Author(
-            'foo'
+            'foo',
         );
 
-        $this->assertNull($author->email());
-        $this->assertNull($author->homepage());
-        $this->assertNull($author->role());
-        $this->assertNull($author->rawData());
+        self::assertNull($author->email());
+        self::assertNull($author->homepage());
+        self::assertNull($author->role());
+        self::assertNull($author->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new Author('foo'));
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

@@ -6,6 +6,7 @@ use Exception;
 
 /**
  * An undefined propery was requested.
+ * @see \Eloquent\Composer\Configuration\Exception\UndefinedPropertyExceptionTest
  */
 final class UndefinedPropertyException extends Exception implements
     ConfigurationExceptionInterface
@@ -16,17 +17,15 @@ final class UndefinedPropertyException extends Exception implements
      * @param string         $property The requested property name.
      * @param Exception|null $previous The cause, if available.
      */
-    public function __construct($property, Exception $previous = null)
+    public function __construct(private $property, ?Exception $previous = null)
     {
-        $this->property = $property;
-
         parent::__construct(
             sprintf(
                 "Undefined property '%s' in Composer configuration.",
-                $this->property()
+                $this->property,
             ),
             0,
-            $previous
+            $previous,
         );
     }
 
@@ -39,6 +38,4 @@ final class UndefinedPropertyException extends Exception implements
     {
         return $this->property;
     }
-
-    private $property;
 }

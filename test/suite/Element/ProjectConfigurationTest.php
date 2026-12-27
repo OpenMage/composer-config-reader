@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 
-class ProjectConfigurationTest extends TestCase
+final class ProjectConfigurationTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $config = new ProjectConfiguration(
             111,
@@ -28,58 +30,58 @@ class ProjectConfigurationTest extends TestCase
             ['hostC', 'hostD'],
             false,
             VcsChangePolicy::STASH(),
-            'rawData'
+            'rawData',
         );
 
-        $this->assertSame(111, $config->processTimeout());
-        $this->assertTrue($config->useIncludePath());
-        $this->assertSame(InstallationMethod::DIST(), $config->preferredInstall());
-        $this->assertSame(['ftp', 'otp'], $config->githubProtocols());
-        $this->assertSame(['hostA' => 'tokenA', 'hostB' => 'tokenB'], $config->githubOauth());
-        $this->assertSame('vendorDir', $config->vendorDir());
-        $this->assertSame('binDir', $config->binDir());
-        $this->assertSame('cacheDir', $config->cacheDir());
-        $this->assertSame('cacheFilesDir', $config->cacheFilesDir());
-        $this->assertSame('cacheRepoDir', $config->cacheRepoDir());
-        $this->assertSame('cacheVcsDir', $config->cacheVcsDir());
-        $this->assertSame(222, $config->cacheFilesTtl());
-        $this->assertSame(333, $config->cacheFilesMaxsize());
-        $this->assertFalse($config->prependAutoloader());
-        $this->assertSame('autoloaderSuffix', $config->autoloaderSuffix());
-        $this->assertTrue($config->optimizeAutoloader());
-        $this->assertSame(['hostC', 'hostD'], $config->githubDomains());
-        $this->assertFalse($config->notifyOnInstall());
-        $this->assertSame(VcsChangePolicy::STASH(), $config->discardChanges());
-        $this->assertSame('rawData', $config->rawData());
+        self::assertSame(111, $config->processTimeout());
+        self::assertTrue($config->useIncludePath());
+        self::assertSame(InstallationMethod::DIST(), $config->preferredInstall());
+        self::assertSame(['ftp', 'otp'], $config->githubProtocols());
+        self::assertSame(['hostA' => 'tokenA', 'hostB' => 'tokenB'], $config->githubOauth());
+        self::assertSame('vendorDir', $config->vendorDir());
+        self::assertSame('binDir', $config->binDir());
+        self::assertSame('cacheDir', $config->cacheDir());
+        self::assertSame('cacheFilesDir', $config->cacheFilesDir());
+        self::assertSame('cacheRepoDir', $config->cacheRepoDir());
+        self::assertSame('cacheVcsDir', $config->cacheVcsDir());
+        self::assertSame(222, $config->cacheFilesTtl());
+        self::assertSame(333, $config->cacheFilesMaxsize());
+        self::assertFalse($config->prependAutoloader());
+        self::assertSame('autoloaderSuffix', $config->autoloaderSuffix());
+        self::assertTrue($config->optimizeAutoloader());
+        self::assertSame(['hostC', 'hostD'], $config->githubDomains());
+        self::assertFalse($config->notifyOnInstall());
+        self::assertSame(VcsChangePolicy::STASH(), $config->discardChanges());
+        self::assertSame('rawData', $config->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $config = new ProjectConfiguration();
 
-        $this->assertSame(300, $config->processTimeout());
-        $this->assertFalse($config->useIncludePath());
-        $this->assertSame(InstallationMethod::AUTO(), $config->preferredInstall());
-        $this->assertSame(['git', 'https'], $config->githubProtocols());
-        $this->assertSame([], $config->githubOauth());
-        $this->assertSame('vendor', $config->vendorDir());
-        $this->assertSame('vendor/bin', $config->binDir());
-        $this->assertNull($config->cacheDir());
-        $this->assertNull($config->cacheFilesDir());
-        $this->assertNull($config->cacheRepoDir());
-        $this->assertNull($config->cacheVcsDir());
-        $this->assertSame(6 * 30 * 24 * 60 * 60, $config->cacheFilesTtl());
-        $this->assertSame(300 * 1024 * 1024, $config->cacheFilesMaxsize());
-        $this->assertTrue($config->prependAutoloader());
-        $this->assertNull($config->autoloaderSuffix());
-        $this->assertFalse($config->optimizeAutoloader());
-        $this->assertSame(['github.com'], $config->githubDomains());
-        $this->assertTrue($config->notifyOnInstall());
-        $this->assertSame(VcsChangePolicy::IGNORE(), $config->discardChanges());
-        $this->assertNull($config->rawData());
+        self::assertSame(300, $config->processTimeout());
+        self::assertFalse($config->useIncludePath());
+        self::assertSame(InstallationMethod::AUTO(), $config->preferredInstall());
+        self::assertSame(['git', 'https'], $config->githubProtocols());
+        self::assertSame([], $config->githubOauth());
+        self::assertSame('vendor', $config->vendorDir());
+        self::assertSame('vendor/bin', $config->binDir());
+        self::assertNull($config->cacheDir());
+        self::assertNull($config->cacheFilesDir());
+        self::assertNull($config->cacheRepoDir());
+        self::assertNull($config->cacheVcsDir());
+        self::assertSame(6 * 30 * 24 * 60 * 60, $config->cacheFilesTtl());
+        self::assertSame(300 * 1024 * 1024, $config->cacheFilesMaxsize());
+        self::assertTrue($config->prependAutoloader());
+        self::assertNull($config->autoloaderSuffix());
+        self::assertFalse($config->optimizeAutoloader());
+        self::assertSame(['github.com'], $config->githubDomains());
+        self::assertTrue($config->notifyOnInstall());
+        self::assertSame(VcsChangePolicy::IGNORE(), $config->discardChanges());
+        self::assertNull($config->rawData());
     }
 
-    public function testConstructorDefaultsWithCacheDir()
+    public function testConstructorDefaultsWithCacheDir(): void
     {
         $config = new ProjectConfiguration(
             null,
@@ -89,12 +91,12 @@ class ProjectConfigurationTest extends TestCase
             null,
             null,
             null,
-            '/path/to/cache'
+            '/path/to/cache',
         );
 
-        $this->assertSame('/path/to/cache', $config->cacheDir());
-        $this->assertSame('/path/to/cache/files', $config->cacheFilesDir());
-        $this->assertSame('/path/to/cache/repo', $config->cacheRepoDir());
-        $this->assertSame('/path/to/cache/vcs', $config->cacheVcsDir());
+        self::assertSame('/path/to/cache', $config->cacheDir());
+        self::assertSame('/path/to/cache/files', $config->cacheFilesDir());
+        self::assertSame('/path/to/cache/repo', $config->cacheRepoDir());
+        self::assertSame('/path/to/cache/vcs', $config->cacheVcsDir());
     }
 }

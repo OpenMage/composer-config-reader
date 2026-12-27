@@ -6,6 +6,7 @@ use Exception;
 
 /**
  * The configuration is invalid.
+ * @see \Eloquent\Composer\Configuration\Exception\InvalidConfigurationExceptionTest
  */
 final class InvalidConfigurationException extends Exception implements
     ConfigurationExceptionInterface
@@ -16,11 +17,9 @@ final class InvalidConfigurationException extends Exception implements
      * @param array<integer,array<integer,string>> $errors   The errors in the configuration.
      * @param Exception|null                       $previous The cause, if available.
      */
-    public function __construct(array $errors, Exception $previous = null)
+    public function __construct(private readonly array $errors, ?Exception $previous = null)
     {
-        $this->errors = $errors;
-
-        parent::__construct($this->buildMessage($errors), 0, $previous);
+        parent::__construct($this->buildMessage($this->errors), 0, $previous);
     }
 
     /**
@@ -28,7 +27,7 @@ final class InvalidConfigurationException extends Exception implements
      *
      * @return array<integer,array<integer,string>> The configuration errors.
      */
-    public function errors()
+    public function errors(): array
     {
         return $this->errors;
     }
@@ -40,22 +39,20 @@ final class InvalidConfigurationException extends Exception implements
      *
      * @return string The exception message.
      */
-    protected function buildMessage(array $errors)
+    private function buildMessage(array $errors): string
     {
         $errorList = [];
         foreach ($errors as $error) {
             $errorList[] = sprintf(
                 '  - [%s] %s',
                 $error['property'],
-                $error['message']
+                $error['message'],
             );
         }
 
         return sprintf(
             "The supplied Composer configuration is invalid:\n%s",
-            implode("\n", $errorList)
+            implode("\n", $errorList),
         );
     }
-
-    private $errors;
 }

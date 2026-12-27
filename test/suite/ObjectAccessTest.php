@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration;
 
 use Eloquent\Composer\Configuration\Exception\UndefinedPropertyException;
 use PHPUnit\Framework\TestCase;
 
-class ObjectAccessTest extends TestCase
+final class ObjectAccessTest extends TestCase
 {
     protected function setUp(): void
     {
@@ -16,32 +18,32 @@ class ObjectAccessTest extends TestCase
         $this->objectAccess = new ObjectAccess($this->data);
     }
 
-    public function testConstructor()
+    public function testConstructor(): void
     {
-        $this->assertSame($this->data, $this->objectAccess->data());
+        self::assertSame($this->data, $this->objectAccess->data());
     }
 
-    public function testExists()
+    public function testExists(): void
     {
-        $this->assertTrue($this->objectAccess->exists('foo'));
-        $this->assertFalse($this->objectAccess->exists('bar'));
+        self::assertTrue($this->objectAccess->exists('foo'));
+        self::assertFalse($this->objectAccess->exists('bar'));
     }
 
-    public function testGet()
+    public function testGet(): void
     {
-        $this->assertSame('bar', $this->objectAccess->get('foo'));
+        self::assertSame('bar', $this->objectAccess->get('foo'));
     }
 
-    public function testGetFailure()
+    public function testGetFailure(): void
     {
-        $this->expectException(UndefinedPropertyException::class);
+        self::expectException(UndefinedPropertyException::class);
         $this->objectAccess->get('bar');
     }
 
-    public function testGetDefault()
+    public function testGetDefault(): void
     {
-        $this->assertSame('bar', $this->objectAccess->getDefault('foo'));
-        $this->assertSame('baz', $this->objectAccess->getDefault('bar', 'baz'));
-        $this->assertNull($this->objectAccess->getDefault('bar'));
+        self::assertSame('bar', $this->objectAccess->getDefault('foo'));
+        self::assertSame('baz', $this->objectAccess->getDefault('bar', 'baz'));
+        self::assertNull($this->objectAccess->getDefault('bar'));
     }
 }

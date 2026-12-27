@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * Represents the archiving configuration for a package.
+ * @see \Eloquent\Composer\Configuration\Element\ArchiveConfigurationTest
  */
 class ArchiveConfiguration
 {
@@ -12,11 +15,9 @@ class ArchiveConfiguration
      *
      * @param array<integer,string>|null $exclude A list of patterns to exclude from the archive.
      */
-    public function __construct(array $exclude = null, $rawData = null)
+    public function __construct(?array $exclude = null, $rawData = null)
     {
-        if (null === $exclude) {
-            $exclude = [];
-        }
+        $exclude ??= [];
 
         $this->exclude = $exclude;
         $this->rawData = $rawData;
@@ -27,7 +28,7 @@ class ArchiveConfiguration
      *
      * @return array<integer,string> The exclude patterns.
      */
-    public function exclude()
+    public function exclude(): array
     {
         return $this->exclude;
     }
@@ -42,6 +43,6 @@ class ArchiveConfiguration
         return $this->rawData;
     }
 
-    private $exclude;
+    private readonly ?array $exclude;
     private $rawData;
 }

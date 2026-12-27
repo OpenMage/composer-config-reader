@@ -1,36 +1,38 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class ArchiveConfigurationTest extends TestCase
+final class ArchiveConfigurationTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $archive = new ArchiveConfiguration(
             ['foo', 'bar'],
-            'baz'
+            'baz',
         );
 
-        $this->assertSame(['foo', 'bar'], $archive->exclude());
-        $this->assertSame('baz', $archive->rawData());
+        self::assertSame(['foo', 'bar'], $archive->exclude());
+        self::assertSame('baz', $archive->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $archive = new ArchiveConfiguration();
 
-        $this->assertSame([], $archive->exclude());
-        $this->assertNull($archive->rawData());
+        self::assertSame([], $archive->exclude());
+        self::assertNull($archive->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new ArchiveConfiguration());
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

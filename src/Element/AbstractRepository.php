@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 /**
  * An abstract base class for repositories.
+ * @see \Eloquent\Composer\Configuration\Element\AbstractRepositoryTest
  */
 abstract class AbstractRepository implements RepositoryInterface
 {
@@ -16,12 +19,10 @@ abstract class AbstractRepository implements RepositoryInterface
      */
     public function __construct(
         $type,
-        array $options = null,
+        ?array $options = null,
         $rawData = null
     ) {
-        if (null === $options) {
-            $options = [];
-        }
+        $options ??= [];
 
         $this->type = $type;
         $this->options = $options;
@@ -59,6 +60,6 @@ abstract class AbstractRepository implements RepositoryInterface
     }
 
     private $type;
-    private $options;
+    private readonly ?array $options;
     private $rawData;
 }

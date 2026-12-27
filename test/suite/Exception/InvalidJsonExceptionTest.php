@@ -1,13 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Exception;
 
 use Exception;
 use PHPUnit\Framework\TestCase;
 
-class InvalidJsonExceptionTest extends TestCase
+final class InvalidJsonExceptionTest extends TestCase
 {
-    public function exceptionData()
+    /**
+     * @return array{array{string, int}, array{string, int}, array{string, int}, array{string, int}, array{string, int}, array{string, string}}
+     */
+    public static function exceptionData(): array
     {
         return [
             [
@@ -37,19 +42,17 @@ class InvalidJsonExceptionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider exceptionData
-     */
-    public function testConstructor($expectedMessage, $jsonErrorCode)
+    #[\PHPUnit\Framework\Attributes\DataProvider('exceptionData')]
+    public function testConstructor(string $expectedMessage, int|string $jsonErrorCode): void
     {
         $path = '/foo/bar';
         $previous = new Exception();
         $exception = new InvalidJsonException($path, $jsonErrorCode, $previous);
 
-        $this->assertSame($path, $exception->path());
-        $this->assertSame($jsonErrorCode, $exception->jsonErrorCode());
-        $this->assertSame($expectedMessage, $exception->getMessage());
-        $this->assertSame(0, $exception->getCode());
-        $this->assertSame($previous, $exception->getPrevious());
+        self::assertSame($path, $exception->path());
+        self::assertSame($jsonErrorCode, $exception->jsonErrorCode());
+        self::assertSame($expectedMessage, $exception->getMessage());
+        self::assertSame(0, $exception->getCode());
+        self::assertSame($previous, $exception->getPrevious());
     }
 }

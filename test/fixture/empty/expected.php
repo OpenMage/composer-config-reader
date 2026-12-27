@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 return new Configuration(
@@ -39,11 +41,11 @@ return new Configuration(
         '/path/to/composer/cache',
         '/path/to/composer/cache/files',
         '/path/to/composer/cache/repo',
-        '/path/to/composer/cache/vcs'
+        '/path/to/composer/cache/vcs',
     ),
     null,
     null,
     null,
     null,
-    $rawData
+    $rawData,
 );

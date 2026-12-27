@@ -6,6 +6,7 @@ use DateTime;
 
 /**
  * Represents an entire Composer configuration.
+ * @see \Eloquent\Composer\Configuration\Element\ConfigurationTest
  */
 class Configuration
 {
@@ -13,7 +14,7 @@ class Configuration
      * The separator used to divide the package name into vendor name and
      * project name.
      */
-    const NAME_SEPARATOR = '/';
+    public const NAME_SEPARATOR = '/';
 
     /**
      * Construct a new configuration.
@@ -55,103 +56,57 @@ class Configuration
         $description = null,
         $version = null,
         $type = null,
-        array $keywords = null,
+        ?array $keywords = null,
         $homepage = null,
-        DateTime $time = null,
-        array $license = null,
-        array $authors = null,
-        SupportInformation $support = null,
-        array $dependencies = null,
-        array $devDependencies = null,
-        array $conflict = null,
-        array $replace = null,
-        array $provide = null,
-        array $suggest = null,
-        array $autoloadPsr4 = null,
-        array $autoloadPsr0 = null,
-        array $autoloadClassmap = null,
-        array $autoloadFiles = null,
-        array $includePath = null,
+        ?DateTime $time = null,
+        ?array $license = null,
+        ?array $authors = null,
+        ?SupportInformation $support = null,
+        ?array $dependencies = null,
+        ?array $devDependencies = null,
+        ?array $conflict = null,
+        ?array $replace = null,
+        ?array $provide = null,
+        ?array $suggest = null,
+        ?array $autoloadPsr4 = null,
+        ?array $autoloadPsr0 = null,
+        ?array $autoloadClassmap = null,
+        ?array $autoloadFiles = null,
+        ?array $includePath = null,
         $targetDir = null,
-        Stability $minimumStability = null,
+        ?Stability $minimumStability = null,
         $preferStable = null,
-        array $repositories = null,
-        ProjectConfiguration $config = null,
-        ScriptConfiguration $scripts = null,
+        ?array $repositories = null,
+        ?ProjectConfiguration $config = null,
+        ?ScriptConfiguration $scripts = null,
         $extra = null,
-        array $bin = null,
-        ArchiveConfiguration $archive = null,
+        ?array $bin = null,
+        ?ArchiveConfiguration $archive = null,
         $rawData = null
     ) {
-        if (null === $type) {
-            $type = 'library';
-        }
-        if (null === $keywords) {
-            $keywords = [];
-        }
-        if (null === $license) {
-            $license = [];
-        }
-        if (null === $authors) {
-            $authors = [];
-        }
-        if (null === $support) {
-            $support = new SupportInformation();
-        }
-        if (null === $dependencies) {
-            $dependencies = [];
-        }
-        if (null === $devDependencies) {
-            $devDependencies = [];
-        }
-        if (null === $conflict) {
-            $conflict = [];
-        }
-        if (null === $replace) {
-            $replace = [];
-        }
-        if (null === $provide) {
-            $provide = [];
-        }
-        if (null === $suggest) {
-            $suggest = [];
-        }
-        if (null === $autoloadPsr4) {
-            $autoloadPsr4 = [];
-        }
-        if (null === $autoloadPsr0) {
-            $autoloadPsr0 = [];
-        }
-        if (null === $autoloadClassmap) {
-            $autoloadClassmap = [];
-        }
-        if (null === $autoloadFiles) {
-            $autoloadFiles = [];
-        }
-        if (null === $includePath) {
-            $includePath = [];
-        }
-        if (null === $minimumStability) {
-            $minimumStability = Stability::STABLE();
-        }
-        if (null === $preferStable) {
-            $preferStable = false;
-        }
-        if (null === $repositories) {
-            $repositories = [];
-        }
-        if (null === $config) {
-            $config = new ProjectConfiguration();
-        }
-        if (null === $scripts) {
-            $scripts = new ScriptConfiguration();
-        }
-        if (null === $archive) {
-            $archive = new ArchiveConfiguration();
-        }
-        if (null === $bin) {
-            $bin = [];
-        }
+        $type ??= 'library';
+        $keywords ??= [];
+        $license ??= [];
+        $authors ??= [];
+        $support ??= new SupportInformation();
+        $dependencies ??= [];
+        $devDependencies ??= [];
+        $conflict ??= [];
+        $replace ??= [];
+        $provide ??= [];
+        $suggest ??= [];
+        $autoloadPsr4 ??= [];
+        $autoloadPsr0 ??= [];
+        $autoloadClassmap ??= [];
+        $autoloadFiles ??= [];
+        $includePath ??= [];
+        $minimumStability ??= Stability::STABLE();
+        $preferStable ??= false;
+        $repositories ??= [];
+        $config ??= new ProjectConfiguration();
+        $scripts ??= new ScriptConfiguration();
+        $archive ??= new ArchiveConfiguration();
+        $bin ??= [];
 
         $this->name = $name;
         $this->description = $description;
@@ -201,7 +156,7 @@ class Configuration
      *
      * @return string|null The project name.
      */
-    public function projectName()
+    public function projectName(): ?string
     {
         $name = $this->name();
         if (null === $name) {
@@ -218,7 +173,7 @@ class Configuration
      *
      * @return string|null The vendor name.
      */
-    public function vendorName()
+    public function vendorName(): ?string
     {
         $name = $this->name();
         if (null === $name) {
@@ -269,7 +224,7 @@ class Configuration
      *
      * @return array<integer,string> The keywords.
      */
-    public function keywords()
+    public function keywords(): array
     {
         return $this->keywords;
     }
@@ -289,7 +244,7 @@ class Configuration
      *
      * @return DateTime|null The release date.
      */
-    public function time()
+    public function time(): ?\DateTime
     {
         return $this->time;
     }
@@ -299,7 +254,7 @@ class Configuration
      *
      * @return array<integer,string>|null The licences.
      */
-    public function license()
+    public function license(): array
     {
         return $this->license;
     }
@@ -309,7 +264,7 @@ class Configuration
      *
      * @return array<integer,Author> The authors.
      */
-    public function authors()
+    public function authors(): array
     {
         return $this->authors;
     }
@@ -319,7 +274,7 @@ class Configuration
      *
      * @return SupportInformation The support information.
      */
-    public function support()
+    public function support(): \Eloquent\Composer\Configuration\Element\SupportInformation
     {
         return $this->support;
     }
@@ -329,7 +284,7 @@ class Configuration
      *
      * @return array<string,string> The dependencies.
      */
-    public function dependencies()
+    public function dependencies(): array
     {
         return $this->dependencies;
     }
@@ -339,7 +294,7 @@ class Configuration
      *
      * @return array<string,string> The development dependencies.
      */
-    public function devDependencies()
+    public function devDependencies(): array
     {
         return $this->devDependencies;
     }
@@ -350,11 +305,11 @@ class Configuration
      *
      * @return array<string,string> All dependencies.
      */
-    public function allDependencies()
+    public function allDependencies(): array
     {
         return array_merge(
             $this->dependencies(),
-            $this->devDependencies()
+            $this->devDependencies(),
         );
     }
 
@@ -363,7 +318,7 @@ class Configuration
      *
      * @return array<string,string> The conflicting packages.
      */
-    public function conflict()
+    public function conflict(): array
     {
         return $this->conflict;
     }
@@ -373,7 +328,7 @@ class Configuration
      *
      * @return array<string,string> The replaced packages.
      */
-    public function replace()
+    public function replace(): array
     {
         return $this->replace;
     }
@@ -383,7 +338,7 @@ class Configuration
      *
      * @return array<string,string> The provided packages.
      */
-    public function provide()
+    public function provide(): array
     {
         return $this->provide;
     }
@@ -393,7 +348,7 @@ class Configuration
      *
      * @return array<string,string> The suggested packages.
      */
-    public function suggest()
+    public function suggest(): array
     {
         return $this->suggest;
     }
@@ -403,7 +358,7 @@ class Configuration
      *
      * @return array<string,array<integer,string>> The PSR-4 autoloading configuration.
      */
-    public function autoloadPsr4()
+    public function autoloadPsr4(): array
     {
         return $this->autoloadPsr4;
     }
@@ -413,7 +368,7 @@ class Configuration
      *
      * @return array<string,array<integer,string>> The PSR-0 autoloading configuration.
      */
-    public function autoloadPsr0()
+    public function autoloadPsr0(): array
     {
         return $this->autoloadPsr0;
     }
@@ -423,7 +378,7 @@ class Configuration
      *
      * @return array<integer,string> The class map autoloading configuration.
      */
-    public function autoloadClassmap()
+    public function autoloadClassmap(): array
     {
         return $this->autoloadClassmap;
     }
@@ -433,7 +388,7 @@ class Configuration
      *
      * @return array<integer,string> The file autoloading configuration for the package.
      */
-    public function autoloadFiles()
+    public function autoloadFiles(): array
     {
         return $this->autoloadFiles;
     }
@@ -443,7 +398,7 @@ class Configuration
      *
      * @return array<integer,string> The include path autoloading configuration for the package.
      */
-    public function includePath()
+    public function includePath(): array
     {
         return $this->includePath;
     }
@@ -453,10 +408,10 @@ class Configuration
      *
      * @return array<integer,string> The PSR-4 source paths.
      */
-    public function allPsr4SourcePaths()
+    public function allPsr4SourcePaths(): array
     {
         $autoloadPsr4Paths = [];
-        foreach ($this->autoloadPsr4() as $namespace => $paths) {
+        foreach ($this->autoloadPsr4() as $paths) {
             $autoloadPsr4Paths = array_merge($autoloadPsr4Paths, $paths);
         }
 
@@ -468,10 +423,10 @@ class Configuration
      *
      * @return array<integer,string> The PSR-0 source paths.
      */
-    public function allPsr0SourcePaths()
+    public function allPsr0SourcePaths(): array
     {
         $autoloadPsr0Paths = [];
-        foreach ($this->autoloadPsr0() as $namespace => $paths) {
+        foreach ($this->autoloadPsr0() as $paths) {
             $autoloadPsr0Paths = array_merge($autoloadPsr0Paths, $paths);
         }
 
@@ -483,14 +438,14 @@ class Configuration
      *
      * @return array<integer,string> All source paths.
      */
-    public function allSourcePaths()
+    public function allSourcePaths(): array
     {
         return array_merge(
             $this->allPsr4SourcePaths(),
             $this->allPsr0SourcePaths(),
             $this->autoloadClassmap(),
             $this->autoloadFiles(),
-            $this->includePath()
+            $this->includePath(),
         );
     }
 
@@ -509,7 +464,7 @@ class Configuration
      *
      * @return Stability The minimum stability.
      */
-    public function minimumStability()
+    public function minimumStability(): ?\Eloquent\Composer\Configuration\Element\Stability
     {
         return $this->minimumStability;
     }
@@ -529,7 +484,7 @@ class Configuration
      *
      * @return array<integer,RepositoryInterface> The custom repositories.
      */
-    public function repositories()
+    public function repositories(): array
     {
         return $this->repositories;
     }
@@ -540,7 +495,7 @@ class Configuration
      *
      * @return ProjectConfiguration The project configuration.
      */
-    public function config()
+    public function config(): \Eloquent\Composer\Configuration\Element\ProjectConfiguration
     {
         return $this->config;
     }
@@ -550,7 +505,7 @@ class Configuration
      *
      * @return ScriptConfiguration The hook scripts.
      */
-    public function scripts()
+    public function scripts(): \Eloquent\Composer\Configuration\Element\ScriptConfiguration
     {
         return $this->scripts;
     }
@@ -570,7 +525,7 @@ class Configuration
      *
      * @return array<integer,string> The executable files.
      */
-    public function bin()
+    public function bin(): array
     {
         return $this->bin;
     }
@@ -580,7 +535,7 @@ class Configuration
      *
      * @return ArchiveConfiguration The archive configuration.
      */
-    public function archive()
+    public function archive(): \Eloquent\Composer\Configuration\Element\ArchiveConfiguration
     {
         return $this->archive;
     }
@@ -599,31 +554,31 @@ class Configuration
     private $description;
     private $version;
     private $type;
-    private $keywords;
+    private readonly ?array $keywords;
     private $homepage;
-    private $time;
-    private $license;
-    private $authors;
-    private $support;
-    private $dependencies;
-    private $devDependencies;
-    private $conflict;
-    private $replace;
-    private $provide;
-    private $suggest;
-    private $autoloadPsr4;
-    private $autoloadPsr0;
-    private $autoloadClassmap;
-    private $autoloadFiles;
-    private $includePath;
+    private readonly ?\DateTime $time;
+    private readonly ?array $license;
+    private readonly ?array $authors;
+    private readonly ?\Eloquent\Composer\Configuration\Element\SupportInformation $support;
+    private readonly ?array $dependencies;
+    private readonly ?array $devDependencies;
+    private readonly ?array $conflict;
+    private readonly ?array $replace;
+    private readonly ?array $provide;
+    private readonly ?array $suggest;
+    private readonly ?array $autoloadPsr4;
+    private readonly ?array $autoloadPsr0;
+    private readonly ?array $autoloadClassmap;
+    private readonly ?array $autoloadFiles;
+    private readonly ?array $includePath;
     private $targetDir;
-    private $minimumStability;
+    private readonly ?\Eloquent\Composer\Configuration\Element\Stability $minimumStability;
     private $preferStable;
-    private $repositories;
-    private $config;
-    private $scripts;
+    private readonly ?array $repositories;
+    private readonly ?\Eloquent\Composer\Configuration\Element\ProjectConfiguration $config;
+    private readonly ?\Eloquent\Composer\Configuration\Element\ScriptConfiguration $scripts;
     private $extra;
-    private $bin;
-    private $archive;
+    private readonly ?array $bin;
+    private readonly ?\Eloquent\Composer\Configuration\Element\ArchiveConfiguration $archive;
     private $rawData;
 }

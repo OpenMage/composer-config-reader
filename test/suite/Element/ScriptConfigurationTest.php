@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionObject;
 
-class ScriptConfigurationTest extends TestCase
+final class ScriptConfigurationTest extends TestCase
 {
-    public function testConstructor()
+    public function testConstructor(): void
     {
         $scripts = new ScriptConfiguration(
             ['foo', 'bar'],
@@ -26,56 +28,56 @@ class ScriptConfigurationTest extends TestCase
             ['rop', 'rep'],
             ['nip', 'nap'],
             ['nop', 'nep'],
-            'mut'
+            'mut',
         );
 
-        $this->assertSame(['foo', 'bar'], $scripts->preInstallCmd());
-        $this->assertSame(['baz', 'qux'], $scripts->postInstallCmd());
-        $this->assertSame(['doom', 'splat'], $scripts->preUpdateCmd());
-        $this->assertSame(['ping', 'pong'], $scripts->postUpdateCmd());
-        $this->assertSame(['jim', 'jam'], $scripts->preStatusCmd());
-        $this->assertSame(['jom', 'jem'], $scripts->postStatusCmd());
-        $this->assertSame(['pang', 'peng'], $scripts->prePackageInstall());
-        $this->assertSame(['pung', 'pip'], $scripts->postPackageInstall());
-        $this->assertSame(['pop', 'pap'], $scripts->prePackageUpdate());
-        $this->assertSame(['pep', 'pup'], $scripts->postPackageUpdate());
-        $this->assertSame(['mit', 'mot'], $scripts->prePackageUninstall());
-        $this->assertSame(['mat', 'met'], $scripts->postPackageUninstall());
-        $this->assertSame(['rip', 'rap'], $scripts->preAutoloadDump());
-        $this->assertSame(['rop', 'rep'], $scripts->postAutoloadDump());
-        $this->assertSame(['nip', 'nap'], $scripts->postRootPackageInstall());
-        $this->assertSame(['nop', 'nep'], $scripts->postCreateProjectCmd());
-        $this->assertSame('mut', $scripts->rawData());
+        self::assertSame(['foo', 'bar'], $scripts->preInstallCmd());
+        self::assertSame(['baz', 'qux'], $scripts->postInstallCmd());
+        self::assertSame(['doom', 'splat'], $scripts->preUpdateCmd());
+        self::assertSame(['ping', 'pong'], $scripts->postUpdateCmd());
+        self::assertSame(['jim', 'jam'], $scripts->preStatusCmd());
+        self::assertSame(['jom', 'jem'], $scripts->postStatusCmd());
+        self::assertSame(['pang', 'peng'], $scripts->prePackageInstall());
+        self::assertSame(['pung', 'pip'], $scripts->postPackageInstall());
+        self::assertSame(['pop', 'pap'], $scripts->prePackageUpdate());
+        self::assertSame(['pep', 'pup'], $scripts->postPackageUpdate());
+        self::assertSame(['mit', 'mot'], $scripts->prePackageUninstall());
+        self::assertSame(['mat', 'met'], $scripts->postPackageUninstall());
+        self::assertSame(['rip', 'rap'], $scripts->preAutoloadDump());
+        self::assertSame(['rop', 'rep'], $scripts->postAutoloadDump());
+        self::assertSame(['nip', 'nap'], $scripts->postRootPackageInstall());
+        self::assertSame(['nop', 'nep'], $scripts->postCreateProjectCmd());
+        self::assertSame('mut', $scripts->rawData());
     }
 
-    public function testConstructorDefaults()
+    public function testConstructorDefaults(): void
     {
         $scripts = new ScriptConfiguration();
 
-        $this->assertSame([], $scripts->preInstallCmd());
-        $this->assertSame([], $scripts->postInstallCmd());
-        $this->assertSame([], $scripts->preUpdateCmd());
-        $this->assertSame([], $scripts->postUpdateCmd());
-        $this->assertSame([], $scripts->preStatusCmd());
-        $this->assertSame([], $scripts->postStatusCmd());
-        $this->assertSame([], $scripts->prePackageInstall());
-        $this->assertSame([], $scripts->postPackageInstall());
-        $this->assertSame([], $scripts->prePackageUpdate());
-        $this->assertSame([], $scripts->postPackageUpdate());
-        $this->assertSame([], $scripts->prePackageUninstall());
-        $this->assertSame([], $scripts->postPackageUninstall());
-        $this->assertSame([], $scripts->preAutoloadDump());
-        $this->assertSame([], $scripts->postAutoloadDump());
-        $this->assertSame([], $scripts->postRootPackageInstall());
-        $this->assertSame([], $scripts->postCreateProjectCmd());
-        $this->assertNull($scripts->rawData());
+        self::assertSame([], $scripts->preInstallCmd());
+        self::assertSame([], $scripts->postInstallCmd());
+        self::assertSame([], $scripts->preUpdateCmd());
+        self::assertSame([], $scripts->postUpdateCmd());
+        self::assertSame([], $scripts->preStatusCmd());
+        self::assertSame([], $scripts->postStatusCmd());
+        self::assertSame([], $scripts->prePackageInstall());
+        self::assertSame([], $scripts->postPackageInstall());
+        self::assertSame([], $scripts->prePackageUpdate());
+        self::assertSame([], $scripts->postPackageUpdate());
+        self::assertSame([], $scripts->prePackageUninstall());
+        self::assertSame([], $scripts->postPackageUninstall());
+        self::assertSame([], $scripts->preAutoloadDump());
+        self::assertSame([], $scripts->postAutoloadDump());
+        self::assertSame([], $scripts->postRootPackageInstall());
+        self::assertSame([], $scripts->postCreateProjectCmd());
+        self::assertNull($scripts->rawData());
     }
 
-    public function testNoPublicMembers()
+    public function testNoPublicMembers(): void
     {
         $reflector = new ReflectionObject(new ScriptConfiguration());
         foreach ($reflector->getProperties() as $property) {
-            $this->assertFalse($property->isPublic());
+            self::assertFalse($property->isPublic());
         }
     }
 }

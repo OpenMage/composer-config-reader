@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Eloquent\Composer\Configuration\Element;
+
+use Eloquent\Phony\Phpunit\Phony;
+use PHPUnit\Framework\TestCase;
+
+final class AbstractRepositoryTest extends TestCase
+{
+    public function testConstructor(): void
+    {
+        $repository = Phony::partialMock(
+            __NAMESPACE__ . '\AbstractRepository',
+            ['foo', ['bar' => 'baz'], 'qux'],
+        )->get();
+
+        self::assertSame('foo', $repository->type());
+        self::assertSame(['bar' => 'baz'], $repository->options());
+        self::assertSame('qux', $repository->rawData());
+    }
+
+    public function testConstructorDefaults(): void
+    {
+        $repository = Phony::partialMock(
+            __NAMESPACE__ . '\AbstractRepository',
+            ['foo'],
+        )->get();
+
+        self::assertSame([], $repository->options());
+        self::assertNull($repository->rawData());
+    }
+}

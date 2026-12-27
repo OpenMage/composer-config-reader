@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Eloquent\Composer\Configuration\Element;
 
 use Eloquent\Enumeration\AbstractEnumeration;
@@ -12,15 +14,15 @@ final class InstallationMethod extends AbstractEnumeration
     /**
      * Automatic installation.
      */
-    const AUTO = 'auto';
+    public const AUTO = 'auto';
 
     /**
      * Installation from source.
      */
-    const SOURCE = 'source';
+    public const SOURCE = 'source';
 
     /**
      * Installation from dist.
      */
-    const DIST = 'dist';
+    public const DIST = 'dist';
 }
